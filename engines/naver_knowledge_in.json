@@ -106,7 +106,7 @@
           "Jijon rank and above (지존이상)"
         ]
       ],
-      "description": "Parameter defines who answered the questions. This parameter defaults to `0`. Professionals mostly answer questions about their field, so they have the most results for queries in Korean about it (e.g., `3` - Lawyers for `이혼 소송`, divorce lawsuit), and can have few results, or none, for other queries. For some options, Naver may return no results for any query. Available options: `0` - All (전체) `1` - eXpert `2` - Experts (전문가) `3` - Lawyers (변호사) `4` - Patent attorneys (변리사) `5` - Judicial scriveners (법무사) `6` - Labor attorneys (노무사) `7` - Accountants (회계사) `8` - Tax accountants (세무사) `9` - Doctors (의사) `10` - Korean medicine doctors (한의사) `11` - Veterinarians (수의사) `12` - Pharmacists (약사) `13` - Nutritionists (영양사) `14` - Fitness experts (운동전문가) `15` - Loss adjusters (손해사정사) `16` - Management consultants (경영지도사) `17` - Technical consultants (기술지도사) `18` - Professional engineers (기술사) `19` - Customs brokers (관세사) `20` - Knowledge partners (지식파트너) `21` - Top answerers by field (분야별 지식인) `22` - Jijon rank and above (지존이상)",
+      "description": "Parameter defines who answered the questions. This parameter defaults to `0` (all answerers). Professionals mostly answer questions about their field, so they have the most results for queries in Korean about it (e.g., `3` - Lawyers for `이혼 소송`, divorce lawsuit), and can have few results, or none, for other queries. For some options, Naver may return no results for any query. Head to the Naver Knowledge iN answerers page for a full list of supported answerers.",
       "group": "advanced_filters"
     },
     "page": {
