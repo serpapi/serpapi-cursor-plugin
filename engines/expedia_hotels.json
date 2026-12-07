@@ -56,11 +56,11 @@
       "group": "localization"
     },
     "check_in_date": {
-      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2026-12-30`). It must be used together with check\\_out\\_date. When dates aren't set, Expedia returns prices for a 1-night stay two weeks ahead. These dates are available in `check_in_date` and `check_out_date` of each result.",
+      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-06`). It must be used together with check\\_out\\_date. When dates aren't set, Expedia returns prices for a 1-night stay two weeks ahead. These dates are available in `check_in_date` and `check_out_date` of each result.",
       "group": "dates_and_guests"
     },
     "check_out_date": {
-      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-01`). It must be used together with check\\_in\\_date, and be later than it.",
+      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-08`). It must be used together with check\\_in\\_date, and be later than it.",
       "group": "dates_and_guests"
     },
     "adults": {
@@ -144,7 +144,7 @@
       "group": "advanced_filters"
     },
     "facet": {
-      "description": "Parameter defines Expedia's filters to apply, like neighborhoods, popular locations, brands, or traveler experiences. It's a list of filter IDs separated by `||` (e.g., `neighborhood:553248635976625704||hotel_brand:6794`), up to 30. Filter IDs are available in `filters[].options[].id` of the results when include\\_filters is set to `true`.",
+      "description": "Parameter defines Expedia's filters to apply, like neighborhoods, popular locations, brands, or traveler experiences. It's a list of filter IDs separated by `||` (e.g., `multi_neighborhood_group:553248635976625704||hotel_brand:6794`), up to 30. Filter IDs are available in `filters[].options[].id` of the results.",
       "group": "advanced_filters"
     },
     "free_cancellation": {
@@ -193,11 +193,6 @@
     },
     "json_restrictor": {
       "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
-      "group": "serpapi_parameters"
-    },
-    "include_filters": {
-      "type": "checkbox",
-      "description": "Parameter defines whether to include the `filters` of the search in the JSON response, with the IDs to use in facet, and the `nightly_price_range` of its properties. It can be set to `true` or `false` (default).",
       "group": "serpapi_parameters"
     }
   }

@@ -1,0 +1,167 @@
+{
+  "engine": "omio",
+  "params": {
+    "departure_id": {
+      "required": true,
+      "description": "Parameter defines the departure place. It's an Omio place ID of a city, a station, an airport, or a port (e.g., `376217` for Berlin, or `334196` for Berlin Hbf). A city includes all its stations, airports, and ports. The `id` of every station in the results is a place ID. Omio's route pages also have them in the `departure_fk` and `arrival_fk` fields of their search form (e.g., Berlin to Munich).",
+      "group": "search_query"
+    },
+    "arrival_id": {
+      "required": true,
+      "description": "Parameter defines the arrival place. It's an Omio place ID of a city, a station, an airport, or a port (e.g., `376946` for Munich, or `329668` for Munich Hbf). It must be different from departure\\_id.",
+      "group": "search_query"
+    },
+    "hl": {
+      "type": "select",
+      "options": [
+        "en",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en-gb",
+        "en-sg",
+        "es",
+        "fi",
+        "fr",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "km",
+        "ko",
+        "ms",
+        "nb",
+        "nl",
+        "pl",
+        "pt-br",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ],
+      "description": "Parameter defines the language of the results, like the language selected on Omio (e.g., `en` for English (US), `en-gb` for English (UK), or `de` for German). It defaults to `en`. Head to the Omio languages page for a full list of supported languages.",
+      "group": "localization"
+    },
+    "currency": {
+      "type": "select",
+      "options": [
+        "AUD",
+        "BDT",
+        "BOB",
+        "BRL",
+        "CAD",
+        "CHF",
+        "CLP",
+        "CNY",
+        "COP",
+        "CZK",
+        "DKK",
+        "EGP",
+        "EUR",
+        "GBP",
+        "HKD",
+        "HUF",
+        "IDR",
+        "INR",
+        "JPY",
+        "KES",
+        "KRW",
+        "MAD",
+        "MXN",
+        "MYR",
+        "NGN",
+        "NOK",
+        "NZD",
+        "PEN",
+        "PHP",
+        "PLN",
+        "RON",
+        "SEK",
+        "SGD",
+        "THB",
+        "TWD",
+        "UAH",
+        "USD",
+        "VND",
+        "ZAR"
+      ],
+      "description": "Parameter defines the currency of the returned prices. It defaults to the currency Omio uses for the language (e.g., `USD` for `en`, `GBP` for `en-gb`, or `EUR` for `de`). Head to the Omio currencies page for a full list of supported currency codes.",
+      "group": "localization"
+    },
+    "outbound_date": {
+      "required": true,
+      "description": "Parameter defines the outbound date. The format is **YYYY-MM-DD** (e.g., `2026-12-13`).",
+      "group": "dates_and_times"
+    },
+    "return_date": {
+      "description": "Parameter defines the return date, for a round trip. The format is **YYYY-MM-DD** (e.g., `2026-12-16`). It can't be earlier than outbound\\_date. Round trip results are the outbound journeys, with the outbound price. Use the `departure_token` of a journey to get its return journeys.",
+      "group": "dates_and_times"
+    },
+    "outbound_time": {
+      "description": "Parameter defines the time Omio searches outbound trains from, like \"Depart at\" on Omio. The format is **HH:MM** (e.g., `14:00`). On routes where Omio searches trains in a time window, the window starts at this time (usually `08:00` without it). The results have every train Omio returns, including trains that depart outside the window. Other routes have all the trains of the day, whatever this time. It doesn't apply to buses, flights, or ferries.",
+      "group": "dates_and_times"
+    },
+    "return_time": {
+      "description": "Parameter defines the time Omio searches return trains from, like \"Depart at\" on Omio. The format is **HH:MM** (e.g., `16:00`). On routes where Omio searches trains in a time window, the window starts at this time (usually `12:00` without it). The results have every train Omio returns, including trains that depart outside the window. Other routes have all the trains of the day, whatever this time. It can only be used with return\\_date.",
+      "group": "dates_and_times"
+    },
+    "adults": {
+      "type": "number",
+      "description": "Parameter defines the number of adults (ages 26 to 57). It defaults to `1` when youth\\_ages and senior\\_ages aren't set, and to `0` otherwise. There can be up to 9 passengers in total.",
+      "group": "number_of_passengers"
+    },
+    "youth_ages": {
+      "description": "Parameter defines the ages of youths (ages 0 to 25). It's a comma-separated list with one age per youth (e.g., `8,17` for two youths aged 8 and 17).",
+      "group": "number_of_passengers"
+    },
+    "senior_ages": {
+      "description": "Parameter defines the ages of seniors (ages 58 and above). It's a comma-separated list with one age per senior (e.g., `65`).",
+      "group": "number_of_passengers"
+    },
+    "departure_token": {
+      "description": "Parameter is used to select an outbound journey and get its return journeys. Find this token in the round trip results. It must be used with the same parameters as the search the token comes from, including return\\_date. Head to the Omio Round Trips API page for more details.",
+      "group": "return_journeys"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `omio` to use the Omio API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Omio results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

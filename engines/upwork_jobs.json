@@ -1,0 +1,126 @@
+{
+  "engine": "upwork_jobs",
+  "params": {
+    "q": {
+      "description": "Parameter defines the search query. You can use anything that you would use in a regular Upwork job search, like a role, a skill, or keywords (e.g., `python developer`, or `logo design`). Leave it empty to browse all jobs, like with a category.",
+      "group": "search_query"
+    },
+    "category_id": {
+      "description": "Parameter defines the category of the jobs to show, as a category ID (e.g., `531770282580668418` for Web, Mobile & Software Dev). Head to the Upwork categories page for a full list of supported categories. Multiple categories can be separated by commas (e.g., `531770282580668418,531770282580668421`).",
+      "group": "advanced_filters"
+    },
+    "subcategory_id": {
+      "description": "Parameter defines the subcategory of the jobs to show, as a subcategory ID (e.g., `531770282584862733` for Web Development). Head to the Upwork subcategories page for a full list of supported subcategories. Multiple subcategories can be separated by commas (e.g., `531770282584862733,531770282589057024`).",
+      "group": "advanced_filters"
+    },
+    "job_type": {
+      "type": "select",
+      "options": [
+        "hourly",
+        "fixed"
+      ],
+      "description": "Parameter defines the type of the jobs to show. It defaults to any type. Available options: `hourly` - Hourly `fixed` - Fixed price",
+      "group": "advanced_filters"
+    },
+    "experience_level": {
+      "description": "Parameter defines the experience level the jobs require. Multiple experience levels can be separated by commas (e.g., `intermediate,expert`). Available options: `entry` - Entry Level `intermediate` - Intermediate `expert` - Expert",
+      "group": "advanced_filters"
+    },
+    "project_length": {
+      "description": "Parameter defines the expected length of hourly jobs. Multiple project lengths can be separated by commas (e.g., `3_to_6_months,more_than_6_months`). Available options: `less_than_1_month` - Less than one month `1_to_3_months` - 1 to 3 months `3_to_6_months` - 3 to 6 months `more_than_6_months` - More than 6 months This parameter only filters hourly jobs, so it has no effect when job\\_type is set to `fixed`. Unless job\\_type is set to `hourly`, fixed-price jobs of any length are still returned.",
+      "group": "advanced_filters"
+    },
+    "hours_per_week": {
+      "type": "select",
+      "options": [
+        "less_than_30",
+        "more_than_30"
+      ],
+      "description": "Parameter defines the expected hours per week of hourly jobs. It defaults to any hours. Available options: `less_than_30` - Less than 30 hrs/week `more_than_30` - More than 30 hrs/week This parameter only filters hourly jobs, so it has no effect when job\\_type is set to `fixed`. Unless job\\_type is set to `hourly`, fixed-price jobs are still returned.",
+      "group": "advanced_filters"
+    },
+    "contract_to_hire": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show contract-to-hire jobs, which clients may turn into a full-time role. It can be set to `true` or `false` (default).",
+      "group": "advanced_filters"
+    },
+    "client_hires": {
+      "description": "Parameter defines how many freelancers the clients have hired on Upwork. Multiple options can be separated by commas (e.g., `1_to_9_hires,10_plus_hires`). Available options: `no_hires` - No hires `1_to_9_hires` - 1 to 9 hires `10_plus_hires` - 10+ hires",
+      "group": "client_filters"
+    },
+    "client_location": {
+      "description": "Parameter defines the location of the clients: a region, a subregion, or a country (e.g., `united_states`). Head to the Upwork locations page for a full list of supported locations. Multiple locations can be separated by commas (e.g., `united_states,europe`). When client\\_time\\_zones is also set, jobs from clients in any of the locations or time zones are shown.",
+      "group": "client_filters"
+    },
+    "client_time_zones": {
+      "description": "Parameter defines the time zone of the clients (e.g., `America/New_York`). Head to the Upwork time zones page for a full list of supported time zones. Multiple time zones can be separated by commas (e.g., `America/New_York,America/Chicago`). When client\\_location is also set, jobs from clients in any of the locations or time zones are shown.",
+      "group": "client_filters"
+    },
+    "freelancer_location": {
+      "type": "select",
+      "options": [
+        "us",
+        "gb"
+      ],
+      "description": "Parameter defines the country freelancers must be located in to apply to the jobs. When set, only jobs open exclusively to freelancers located in this country are shown, like Upwork shows by default to logged-out visitors from this country. When not set, all jobs are shown. Available options: `us` - United States `gb` - United Kingdom",
+      "group": "geographic_location"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        "relevance",
+        "newest"
+      ],
+      "description": "Parameter defines the sorting order of the results. It defaults to `relevance`. Available options: `relevance` - Relevance `newest` - Newest",
+      "group": "sorting"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Upwork returns results up to an offset of 5,000: up to page 501 with 10 results per page. Upwork only returns the pages after the first one of a search query when sort\\_by is set to `newest`.",
+      "group": "pagination"
+    },
+    "num": {
+      "type": "select",
+      "options": [
+        "10",
+        "20",
+        "50"
+      ],
+      "description": "Parameter defines the number of results per page. It can be set to `10` (default), `20`, or `50`.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `upwork_jobs` to use the Upwork Jobs API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Upwork Jobs results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

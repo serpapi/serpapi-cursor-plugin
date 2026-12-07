@@ -663,7 +663,7 @@
       "group": "advanced_parameters"
     },
     "date": {
-      "description": "Parameter defines the date of the reservation in the place's time zone. The format is **YYYY-MM-DD**. e.g. `2026-12-07`. It can't be more than 1 year from now. Defaults to the date suggested by Google Maps. The date used is returned in `search_information`.",
+      "description": "Parameter defines the date of the reservation in the place's time zone. The format is **YYYY-MM-DD**. e.g. `2026-12-13`. It can't be more than 1 year from now. Defaults to the date suggested by Google Maps. The date used is returned in `search_information`.",
       "group": "advanced_parameters"
     },
     "time": {

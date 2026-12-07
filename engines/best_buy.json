@@ -1,0 +1,116 @@
+{
+  "engine": "best_buy",
+  "params": {
+    "q": {
+      "required": true,
+      "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Best Buy search (e.g., `laptop`, `65 inch tv`, or `noise cancelling headphones`).",
+      "group": "search_query"
+    },
+    "country": {
+      "type": "select",
+      "options": [
+        "us",
+        "ca"
+      ],
+      "description": "Parameter defines the Best Buy website to search on. It can be set to `us` (default) for Best Buy United States or `ca` for Best Buy Canada. Prices are in the currency of the country.",
+      "group": "localization"
+    },
+    "hl": {
+      "type": "select",
+      "options": [
+        "en",
+        "fr"
+      ],
+      "description": "Parameter defines the language of Best Buy Canada's results, with country set to `ca`. It can be set to `en` (default) for English or `fr` for French. Filter IDs of the results are in this language.",
+      "group": "localization"
+    },
+    "store_id": {
+      "description": "Parameter defines the Best Buy store to search at, like the store selected on Best Buy (e.g., `482` for Chelsea (23rd and 6th), New York). Head to the Best Buy stores page for a full list of store IDs. It adds the `Get it fast` filter of the products to pick up at the store, and the store to `search_information`. With country set to `ca`, it's the ID of a Best Buy Canada store (e.g., `977` for Bay & Dundas, Toronto), and each result has the pickup and shipping availability of the product in `fulfillment`.",
+      "group": "localization"
+    },
+    "delivery_zip": {
+      "description": "Parameter defines the US ZIP Code to ship to (e.g., `10001`), or the Canadian postal code with country set to `ca` (e.g., `M5V 3L9`). It adds the `Get it fast` filter of the products with same day shipping to the ZIP Code. Without store\\_id, the search is at the nearest store with pickup to the ZIP Code or postal code, like on Best Buy when you enter a ZIP Code or postal code.",
+      "group": "localization"
+    },
+    "sort": {
+      "type": "select",
+      "options": [
+        "best_match",
+        "best_seller",
+        "best_discount",
+        "price_low",
+        "price_high",
+        "rating_high",
+        "newest"
+      ],
+      "description": "Parameter defines the sorting of the results. It defaults to `best_match`. Available options: `best_match` - Best match `best_seller` - Best selling `best_discount` - Best discount `price_low` - Price low to high `price_high` - Price high to low `rating_high` - Customer rating `newest` - New arrivals With country set to `ca`, only `best_match`, `price_low`, `price_high`, `rating_high` are available.",
+      "group": "advanced_filters"
+    },
+    "facet": {
+      "description": "Parameter defines the filters to apply, like Best Buy's filters (e.g., brands, conditions, deals, or customer ratings). It's a comma-separated list of filter IDs (e.g., `brand_facet:HP,condition_facet:Open-Box`). Filter IDs are available in `filters[].options[].id` and `popular_filters[].id` of the results. Filter IDs of Best Buy Canada are different (e.g., `brandName:HP,custom0ramsize:16`), and the ID of a category filter is the path of the category (e.g., `category:Computers & Tablets;category:Laptops & MacBooks`). category\\_id can't be used with `category:` filters of facet.",
+      "group": "advanced_filters"
+    },
+    "category_id": {
+      "description": "Parameter defines the category to search in (e.g., `pcmcat287600050003` for Gaming Laptops). Category IDs are available in the `Category` filter of the results. Like on Best Buy, a search can be limited to a category automatically (e.g., Laptops for `laptop`), as shown in `search_information.category`. Setting category\\_id replaces this category with yours. With country set to `ca`, it's the ID of a Best Buy Canada category (e.g., `20001` for Computers & Tablets), and category filters are in facet instead. category\\_id can't be used with `category:` filters of facet.",
+      "group": "advanced_filters"
+    },
+    "auto_category": {
+      "type": "checkbox",
+      "description": "Parameter defines whether Best Buy can limit the search to a category automatically (e.g., Laptops for `laptop`). It can be set to `true` (default) or `false` to search in all categories, like Best Buy's Search all categories link. It's only available for Best Buy United States.",
+      "group": "advanced_filters"
+    },
+    "min_price": {
+      "type": "number",
+      "description": "Parameter defines the minimum price of the products, in US dollars or in Canadian dollars with country set to `ca` (e.g., `100`).",
+      "group": "advanced_filters"
+    },
+    "max_price": {
+      "type": "number",
+      "description": "Parameter defines the maximum price of the products, in US dollars or in Canadian dollars with country set to `ca` (e.g., `500`).",
+      "group": "advanced_filters"
+    },
+    "num": {
+      "type": "number",
+      "description": "Parameter defines the number of results per page, from `1` to `100`. It defaults to `18`, or `24` with country set to `ca`, like Best Buy. Sponsored products are added to the results of Best Buy United States.",
+      "group": "pagination"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Best Buy returns up to 2,400 results per search (2,000 for Best Buy Canada), and up to 100 pages.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `best_buy` to use the Best Buy API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Best Buy results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

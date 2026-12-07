@@ -1,0 +1,104 @@
+{
+  "engine": "linkedin_ad_library",
+  "params": {
+    "q": {
+      "description": "Parameter defines the word or phrase to search for in the ads (e.g., `coffee`), like the **Keyword** field on LinkedIn Ad Library. Parameter can be omitted when advertiser, payer, or a filter parameter (country, period, start\\_date, impressions\\_min, included\\_targeting, or excluded\\_targeting) is set.",
+      "group": "search_query"
+    },
+    "advertiser": {
+      "description": "Parameter defines the name of the company or advertiser to search ads from (e.g., `Microsoft`), like the **Company or advertiser** field on LinkedIn Ad Library. Similar names are matched too, so `Microsoft` also returns ads from `Microsoft Surface`.",
+      "group": "advertiser_filters"
+    },
+    "payer": {
+      "description": "Parameter defines the name of the person or organization that paid for the ads (e.g., `Microsoft`), like the **Payer** field on LinkedIn Ad Library. The payer can differ from the advertiser: some ads from `Microsoft` are paid for by `Spark Foundry`.",
+      "group": "advertiser_filters"
+    },
+    "country": {
+      "description": "Parameter defines the countries to filter the ads by, as two-letter country codes (e.g., `US` for the United States). Multiple countries can be separated by commas (e.g., `US,DE`). Head to the LinkedIn Ad Library countries page for a full list of supported countries.",
+      "group": "geographic_location"
+    },
+    "period": {
+      "type": "select",
+      "options": [
+        "last_30_days",
+        "this_month",
+        "this_year",
+        "last_year"
+      ],
+      "description": "Parameter defines the time period to search ads in. Options: `last_30_days` - Last 30 days `this_month` - This month `this_year` - This year `last_year` - Last year Parameter can't be used together with start\\_date and end\\_date parameters.",
+      "group": "date_range"
+    },
+    "start_date": {
+      "description": "Parameter defines the start date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-11-06`). It must be used together with end\\_date. LinkedIn Ad Library only searches ads from the last year, so the date must be within the last year and in the past. Earlier or future dates return no ads.",
+      "group": "date_range"
+    },
+    "end_date": {
+      "description": "Parameter defines the end date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-12-05`). It must be used together with start\\_date, and be later than it. The date must be in the past: an end date of today returns no ads.",
+      "group": "date_range"
+    },
+    "impressions_min": {
+      "type": "number",
+      "description": "Parameter defines the minimum number of impressions of the ads (e.g., `1000`). It must be used together with impressions\\_max. LinkedIn Ad Library only returns ads from the EU and Brazil with this filter.",
+      "group": "advanced_filters"
+    },
+    "impressions_max": {
+      "type": "number",
+      "description": "Parameter defines the maximum number of impressions of the ads (e.g., `10000`). It must be used together with impressions\\_min, and be greater than it. LinkedIn Ad Library only returns ads from the EU and Brazil with this filter.",
+      "group": "advanced_filters"
+    },
+    "included_targeting": {
+      "description": "Parameter defines the targeting parameters that the ads include their audience by, like **Inclusions applied** in the **Targeting parameters** filter on LinkedIn Ad Library. Multiple targeting parameters can be separated by commas (e.g., `job,education`), and ads using any of them are returned. Options: `language` - Language `location` - Location `audience` - Audience `demographic` - Demographic `company` - Company `education` - Education `job` - Job `interests_and_traits` - Interests and Traits LinkedIn Ad Library only returns ads from the EU and Brazil with this filter.",
+      "group": "advanced_filters"
+    },
+    "excluded_targeting": {
+      "description": "Parameter defines the targeting parameters that the ads exclude their audience by, like **Exclusions applied** in the **Targeting parameters** filter on LinkedIn Ad Library. Multiple targeting parameters can be separated by commas (e.g., `audience,job`), and ads using any of them are returned. The same options as included\\_targeting are supported. With included\\_targeting, ads must match both parameters. Set the same targeting parameter in both of them for **Both** on LinkedIn Ad Library. With `language` or `demographic`, the ads can start on the next page: the first page then has no ads, only `serpapi_pagination`. LinkedIn Ad Library only returns ads from the EU and Brazil with this filter.",
+      "group": "advanced_filters"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        "newest",
+        "oldest"
+      ],
+      "description": "Parameter defines the order of the ads. By default, the newest ads come first. Options: `newest` - Newest to oldest `oldest` - Oldest to newest",
+      "group": "advanced_filters"
+    },
+    "next_page_token": {
+      "description": "Parameter defines the token to retrieve the next page of ads. It's returned as `serpapi_pagination.next_page_token`. LinkedIn Ad Library returns up to 24 ads per page.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `linkedin_ad_library` to use the LinkedIn Ad Library API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the LinkedIn Ad Library results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

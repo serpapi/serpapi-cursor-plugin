@@ -3,7 +3,7 @@
   "params": {
     "image_url": {
       "required": true,
-      "description": "Parameter defines the URL for an image to perform the reverse image search. NOTE: The image's width and height must each be 4,000 pixels or less.",
+      "description": "Parameter defines the URL for an image to perform the reverse image search. Alternatively, you can use the image\\_id parameter to search with an uploaded image. These parameters can't be used together. NOTE: The image's width and height must each be 4,000 pixels or less.",
       "group": "search_query"
     },
     "mkt": {
@@ -79,6 +79,11 @@
       "type": "number",
       "description": "Parameter controls the number of results per page. This parameter defaults to `35`. This parameter is only a suggestion and might not reflect the returned results. The minimum and maximum for this parameter are `0` and `150`, respectively.",
       "group": "pagination"
+    },
+    "image_id": {
+      "type": "image",
+      "description": "Parameter defines the Image ID you want to use for the search. The Image ID can be obtained using the Image API. Use this parameter instead of image\\_url. Uploaded images expire after 10 minutes. The image's width and height must each be 4,000 pixels or less. Visit the documentation for the step-by-step guide.",
+      "group": "upload_image_parameters"
     }
   },
   "common_params": {

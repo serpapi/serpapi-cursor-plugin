@@ -2,19 +2,32 @@
   "engine": "home_depot_product",
   "params": {
     "product_id": {
-      "description": "The Home Depot identifier of a product (the *Internet #* on the product page). Only Product IDs gathered from the Home Depot US are supported. Either product\\_id or store\\_sku should be set.",
+      "description": "The Home Depot identifier of a product (the *Internet #* on the product page). For Home Depot Canada, set country to `ca` and use the number at the end of the product page URL, which is also its *Store SKU #*. Either product\\_id or store\\_sku should be set.",
       "group": "search_query"
     },
+    "country": {
+      "type": "select",
+      "options": [
+        "us",
+        "ca"
+      ],
+      "description": "Parameter defines the country of the Home Depot website to get the product from. It can be set to `us` (United States, default) or `ca` (Canada).",
+      "group": "localization"
+    },
     "store_sku": {
-      "description": "The Home Depot Store SKU of a product (the *Store SKU #* on the product page, returned as `store_sku_number`). Only products listed in Home Depot's search can be found, so discontinued ones may not be. A Store SKU can be shared by several products, in which case the one returned may change between searches; use product\\_id to request a specific one. Only Store SKUs from the Home Depot US are supported. Either product\\_id or store\\_sku should be set.",
+      "description": "The Home Depot Store SKU of a product (the *Store SKU #* on the product page, returned as `store_sku_number`). Only products listed in Home Depot's search can be found, so discontinued ones may not be. A Store SKU can be shared by several products, in which case the one returned may change between searches; use product\\_id to request a specific one. Only Store SKUs from the Home Depot US are supported: in Home Depot Canada, the Store SKU is the product ID, so use product\\_id. Either product\\_id or store\\_sku should be set.",
       "group": "advanced_home_depot_product_parameters"
     },
     "delivery_zip": {
-      "description": "ZIP Postal code. To filter the shipping products by a selected area.",
+      "description": "ZIP Postal code. To filter the shipping products by a selected area. Only used in the Home Depot US.",
       "group": "advanced_home_depot_product_parameters"
     },
     "store_id": {
-      "description": "Store ID to filter the products by the specific store only.",
+      "description": "Store ID to filter the products by the specific store only. Only used in the Home Depot US.",
+      "group": "advanced_home_depot_product_parameters"
+    },
+    "store": {
+      "description": "Store ID to get the price and the stock of the product at the specific store in Home Depot Canada. The default store is Gatineau (`7140`). See all Home Depot Canada stores",
       "group": "advanced_home_depot_product_parameters"
     }
   },

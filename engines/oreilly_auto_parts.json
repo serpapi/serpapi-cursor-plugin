@@ -1,0 +1,77 @@
+{
+  "engine": "oreilly_auto_parts",
+  "params": {
+    "q": {
+      "required": true,
+      "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular O'Reilly Auto Parts search (e.g., `brake pads`, `5w-30 oil`, or a part number like `26PUV`).",
+      "group": "search_query"
+    },
+    "store_id": {
+      "description": "Parameter defines the O'Reilly Auto Parts store to get prices and availability for. The store ID is the store number at the end of the store's page URL on O'Reilly (e.g., `https://locations.oreillyauto.com/en-us/fl/temple-terrace/autoparts-6463.html`). It defaults to `135` (Springfield, MO), the store closest to O'Reilly's headquarters.",
+      "group": "localization"
+    },
+    "vehicle_id": {
+      "description": "Parameter defines the vehicle to get parts that fit, like the vehicle selected on O'Reilly (e.g., `130919` for a 2015 Honda Civic). The vehicle ID is the number after `/v/a/` in the URL of O'Reilly's pages once a vehicle is selected (e.g., `https://www.oreillyauto.com/search/v/a/130919/automotive-car-2015-honda-civic?q=wiper+blades`).",
+      "group": "advanced_filters"
+    },
+    "sort": {
+      "type": "select",
+      "options": [
+        "relevance",
+        "price_high",
+        "price_low",
+        "best_selling",
+        "brand"
+      ],
+      "description": "Parameter defines the sorting of the results. It defaults to `relevance`. Available options: `relevance` - Relevance `price_high` - Price: high to low `price_low` - Price: low to high `best_selling` - Best selling `brand` - Brand",
+      "group": "advanced_filters"
+    },
+    "facet": {
+      "description": "Parameter defines the filters to apply (e.g., brands, categories, availability, or the attributes of the parts). It's a list of filters separated by `||` (e.g., `Brands:Bosch||Availability:STORE_PICKUP`). Filters are available in `filters[].options[].facet` of the results when include\\_filters is set to `true`.",
+      "group": "advanced_filters"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). O'Reilly returns up to 24 results per page, and up to 20 pages.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `oreilly_auto_parts` to use the O'Reilly Auto Parts API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the O'Reilly Auto Parts results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    },
+    "include_filters": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to include the `filters` of the search in the JSON response, with the values to use in facet. It can be set to `true` or `false` (default).",
+      "group": "serpapi_parameters"
+    }
+  }
+}

@@ -80,7 +80,7 @@
       "group": "localization"
     },
     "q": {
-      "description": "Parameter defines the query you want to use to search through Yelp Reviews.",
+      "description": "Parameter defines the query you want to use to search through Yelp Reviews. On a search with hundreds of matching reviews, Yelp can return a review on two pages. Use `review_id` to remove the duplicates.",
       "group": "advanced_yelp_parameters"
     },
     "sortby": {

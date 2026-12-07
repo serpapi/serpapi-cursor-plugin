@@ -1,0 +1,104 @@
+{
+  "engine": "realtor",
+  "params": {
+    "q": {
+      "required": true,
+      "description": "Parameter defines the location to search in, like the search box of Realtor.com. It can be a city, a neighborhood, a ZIP code, a county, or a state (e.g., `San Francisco, CA`, `Mission District, San Francisco, CA`, `94110`, `Marin County, CA`, or `California`). Street addresses lead to a property page on Realtor.com, so they aren't supported; use our Realtor.com Property API for individual property pages.",
+      "group": "search_query"
+    },
+    "status_type": {
+      "type": "select",
+      "options": [
+        "sale",
+        "rent",
+        "sold"
+      ],
+      "description": "Parameter defines the type of listings to show. It defaults to `sale`. Available options: `sale` - For sale `rent` - For rent `sold` - Sold",
+      "group": "advanced_filters"
+    },
+    "price": {
+      "description": "Parameter defines the price range of the listings to show, in US dollars. Provide a single number for a minimum (e.g., `500000`), or two comma-separated numbers for a min/max range (e.g., `500000,1500000`). To set a maximum only, omit the first number (e.g., `,1500000`). When status\\_type is `rent`, it filters by the monthly rent instead. Sold listings are filtered by their last list price, like on Realtor.com.",
+      "group": "advanced_filters"
+    },
+    "beds": {
+      "description": "Parameter defines the number of bedrooms. Provide a single number for a minimum (e.g., `2` for 2+ bedrooms), or two comma-separated numbers for a min/max range (e.g., `2,3`). To set a maximum only, omit the first number (e.g., `,3`). Studios have `0` bedrooms (e.g., `0,0` for studios).",
+      "group": "advanced_filters"
+    },
+    "baths": {
+      "description": "Parameter defines the number of bathrooms. Provide a single number for a minimum (e.g., `2` for 2+ bathrooms), or two comma-separated numbers for a min/max range (e.g., `1,2`). To set a maximum only, omit the first number (e.g., `,2`). Half bathrooms count as `0.5` (e.g., `1.5`).",
+      "group": "advanced_filters"
+    },
+    "home_type": {
+      "description": "Parameter defines the types of homes to show. It's a comma-separated list of options (e.g., `condos,townhomes`). When not set, all home types are shown. The available options depend on status\\_type. Options when `status_type` is `sale` or `sold`: `single_family` - House `condos` - Condo `townhomes` - Townhome `multi_family` - Multi-family `mobile` - Mobile `land` - Land `farm` - Farm `coop` - Co-op `condop` - Condop Options when `status_type` is `rent`: `apartment` - Apartment `single_family` - Single family home `condos` - Condo `townhomes` - Townhome",
+      "group": "advanced_filters"
+    },
+    "sqft": {
+      "description": "Parameter defines the size range of the homes to show, in square feet. Provide a single number for a minimum (e.g., `1000`), or two comma-separated numbers for a min/max range (e.g., `1000,2000`). To set a maximum only, omit the first number (e.g., `,2000`). It can't be used when status\\_type is `rent`.",
+      "group": "advanced_filters"
+    },
+    "lot_size": {
+      "description": "Parameter defines the lot size range of the homes to show, in square feet. Provide a single number for a minimum (e.g., `5000`), or two comma-separated numbers for a min/max range (e.g., `3000,5000`). To set a maximum only, omit the first number (e.g., `,5000`). It can't be used when status\\_type is `rent`.",
+      "group": "advanced_filters"
+    },
+    "pets": {
+      "description": "Parameter defines the pets the rentals must allow. It's a comma-separated list of options (e.g., `cats,dogs`). It can only be used when status\\_type is `rent`. Available options: `cats` - Cats OK `dogs` - Dogs OK",
+      "group": "advanced_filters"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        "relevant",
+        "newest",
+        "price_low",
+        "price_high",
+        "year_built",
+        "open_house_date",
+        "price_reduced",
+        "sqft",
+        "lot_size",
+        "photo_count",
+        "sold_date"
+      ],
+      "description": "Parameter defines the sorting order of the results. The available options depend on status\\_type, and the first option of each list is the default. Options when `status_type` is `sale`: `relevant` - Relevant listings `newest` - Newest listings `price_low` - Lowest price `price_high` - Highest price `year_built` - Year built `open_house_date` - Open house date `price_reduced` - Recently reduced `sqft` - Largest sqft `lot_size` - Lot size `photo_count` - Photo count Options when `status_type` is `sold`: `sold_date` - Sold date `price_low` - Lowest price `price_high` - Highest price `sqft` - Largest sqft `lot_size` - Lot size `photo_count` - Photo count Options when `status_type` is `rent`: `relevant` - Best match `newest` - Recently added `price_high` - Highest price `price_low` - Lowest price",
+      "group": "sorting"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Realtor.com returns up to 42 results per page, and up to 238 pages.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `realtor` to use the Realtor.com API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Realtor.com results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

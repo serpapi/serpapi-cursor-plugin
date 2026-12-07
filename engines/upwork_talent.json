@@ -1,0 +1,130 @@
+{
+  "engine": "upwork_talent",
+  "params": {
+    "q": {
+      "description": "Parameter defines the search query. You can use anything that you would use in a regular Upwork talent search, like a role, a skill, or keywords (e.g., `python developer`, or `logo design`). Leave it empty to browse all talent.",
+      "group": "search_query"
+    },
+    "talent_type": {
+      "type": "select",
+      "options": [
+        "freelancers",
+        "agencies"
+      ],
+      "description": "Parameter defines the type of talent to show. It defaults to freelancers and agencies. Available options: `freelancers` - Freelancers `agencies` - Agencies With `agencies`, results are the freelancers of agencies, each with their `agency`.",
+      "group": "advanced_filters"
+    },
+    "badges": {
+      "description": "Parameter defines the badges of the talent to show. Multiple badges can be separated by commas (e.g., `top_rated_plus,top_rated`), to show talent with any of them. Available options: `top_rated_plus` - Top Rated Plus `top_rated` - Top Rated `rising_talent` - Rising Talent",
+      "group": "advanced_filters"
+    },
+    "min_hourly_rate": {
+      "type": "number",
+      "description": "Parameter defines the minimum hourly rate of the talent, in USD (e.g., `25`).",
+      "group": "advanced_filters"
+    },
+    "max_hourly_rate": {
+      "type": "number",
+      "description": "Parameter defines the maximum hourly rate of the talent, in USD (e.g., `60`).",
+      "group": "advanced_filters"
+    },
+    "job_success": {
+      "type": "select",
+      "options": [
+        "80_plus",
+        "90_plus"
+      ],
+      "description": "Parameter defines the minimum Job Success Score of the talent. It defaults to any score. Available options: `80_plus` - 80% & up `90_plus` - 90% & up",
+      "group": "advanced_filters"
+    },
+    "earned_amount": {
+      "type": "select",
+      "options": [
+        "1_plus",
+        "100_plus",
+        "1k_plus",
+        "10k_plus",
+        "no_earnings_yet"
+      ],
+      "description": "Parameter defines how much the talent has earned on Upwork. It defaults to any amount. Available options: `1_plus` - $1+ earned `100_plus` - $100+ earned `1k_plus` - $1K+ earned `10k_plus` - $10K+ earned `no_earnings_yet` - No earnings yet",
+      "group": "advanced_filters"
+    },
+    "hours_billed": {
+      "type": "select",
+      "options": [
+        "1_plus",
+        "100_plus",
+        "1000_plus"
+      ],
+      "description": "Parameter defines how many hours the talent has billed on Upwork. It defaults to any hours. Available options: `1_plus` - 1+ hours billed `100_plus` - 100+ hours billed `1000_plus` - 1,000+ hours billed",
+      "group": "advanced_filters"
+    },
+    "hours_billed_last_6_months": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only count the hours billed in the last 6 months. It can be set to `true` or `false` (default). This parameter only applies when hours\\_billed is set.",
+      "group": "advanced_filters"
+    },
+    "english_level": {
+      "type": "select",
+      "options": [
+        "basic",
+        "conversational",
+        "fluent",
+        "native_or_bilingual"
+      ],
+      "description": "Parameter defines the lowest English level of the talent. It defaults to any level. Available options: `basic` - Basic `conversational` - Conversational `fluent` - Fluent `native_or_bilingual` - Native or bilingual",
+      "group": "advanced_filters"
+    },
+    "contract_to_hire": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show talent open to contract-to-hire, who may take a full-time role after a contract. It can be set to `true` or `false` (default).",
+      "group": "advanced_filters"
+    },
+    "talent_location": {
+      "description": "Parameter defines the location of the talent: a region, a subregion, or a country (e.g., `united_states`). Head to the Upwork locations page for a full list of supported locations. Multiple locations can be separated by commas (e.g., `united_states,europe`). When talent\\_time\\_zones is also set, talent in any of the locations or time zones is shown.",
+      "group": "geographic_location"
+    },
+    "talent_time_zones": {
+      "description": "Parameter defines the time zone of the talent (e.g., `America/New_York`). Head to the Upwork time zones page for a full list of supported time zones. Multiple time zones can be separated by commas (e.g., `America/New_York,America/Chicago`). Upwork matches time zones by their UTC offset, so talent in other time zones with the same offset (e.g., `America/Bogota` for `America/New_York`) is also shown. When talent\\_location is also set, talent in any of the locations or time zones is shown.",
+      "group": "geographic_location"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Each page has 10 results, up to page `1000`. Upwork orders the talent of a search query again for each request, so some talent can repeat on the next pages. Searches without q don't repeat talent.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `upwork_talent` to use the Upwork Talent API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Upwork Talent results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "engine": "expedia_flights",
+  "params": {
+    "departure_id": {
+      "required": true,
+      "description": "Parameter defines the departure airport or city, as a 3-letter IATA code (e.g., `JFK` for John F. Kennedy International Airport, or `NYC` for all the airports of New York City).",
+      "group": "search_query"
+    },
+    "arrival_id": {
+      "required": true,
+      "description": "Parameter defines the arrival airport or city, as a 3-letter IATA code (e.g., `LAX` for Los Angeles International Airport, or `LON` for all the airports of London).",
+      "group": "search_query"
+    },
+    "expedia_domain": {
+      "type": "select",
+      "options": [
+        "expedia.com",
+        "expedia.com.ar",
+        "expedia.com.au",
+        "expedia.at",
+        "expedia.be",
+        "expedia.com.br",
+        "expedia.ca",
+        "expedia.dk",
+        "expedia.fi",
+        "expedia.fr",
+        "expedia.de",
+        "expedia.com.hk",
+        "expedia.co.in",
+        "expedia.co.id",
+        "expedia.ie",
+        "expedia.it",
+        "expedia.co.jp",
+        "expedia.com.my",
+        "expedia.mx",
+        "expedia.nl",
+        "expedia.co.nz",
+        "expedia.no",
+        "expedia.com.ph",
+        "euro.expedia.net",
+        "expedia.sa",
+        "expedia.com.sg",
+        "expedia.co.kr",
+        "expedia.es",
+        "expedia.se",
+        "expedia.ch",
+        "expedia.com.tw",
+        "expedia.co.th",
+        "expedia.ae",
+        "expedia.co.uk",
+        "expedia.com.vn"
+      ],
+      "description": "Parameter defines the Expedia domain to use. The domain sets the language and the currency of the results (e.g., `expedia.co.uk` for English (United Kingdom) in GBP, or `expedia.fr` for French (France) in EUR). It defaults to `expedia.com`. Head to the Expedia domains page for a full list of supported Expedia domains.",
+      "group": "localization"
+    },
+    "type": {
+      "type": "select",
+      "options": [
+        [
+          "1",
+          "Round trip (default)"
+        ],
+        [
+          "2",
+          "One way"
+        ]
+      ],
+      "description": "Parameter defines the type of the flights. Available options: `1` - Round trip (default) `2` - One way When `1` (Round trip) is set, the results are the departing flights, each with a `departure_token` to get its return flights.",
+      "group": "advanced_parameters"
+    },
+    "outbound_date": {
+      "required": true,
+      "description": "Parameter defines the outbound date. The format is **YYYY-MM-DD** (e.g., `2027-01-06`).",
+      "group": "advanced_parameters"
+    },
+    "return_date": {
+      "description": "Parameter defines the return date. The format is **YYYY-MM-DD** (e.g., `2027-01-13`). It is required if type is `1` (Round trip), and must be left out if it is `2` (One way).",
+      "group": "advanced_parameters"
+    },
+    "travel_class": {
+      "type": "select",
+      "options": [
+        [
+          1,
+          "Economy (default)"
+        ],
+        [
+          2,
+          "Premium economy"
+        ],
+        [
+          3,
+          "Business"
+        ],
+        [
+          4,
+          "First"
+        ]
+      ],
+      "description": "Parameter defines the travel class. Available options: `1` - Economy (default) `2` - Premium economy `3` - Business `4` - First",
+      "group": "advanced_parameters"
+    },
+    "adults": {
+      "type": "number",
+      "description": "Parameter defines the number of adults. It defaults to `1`. Expedia searches flights for up to 9 passengers, children and infants included.",
+      "group": "number_of_passengers"
+    },
+    "children_ages": {
+      "description": "Parameter defines the ages of the children, as a comma-separated list of ages from `2` to `17`, one per child (e.g., `5` for a child of 5, or `5,9` for children of 5 and 9). Younger children are infants. Expedia searches flights for up to 9 passengers, children and infants included.",
+      "group": "number_of_passengers"
+    },
+    "infants_in_seat": {
+      "type": "number",
+      "description": "Parameter defines the number of infants (under 2) in a seat: up to 2 for each passenger aged 12 or older. Expedia searches flights for up to 9 passengers, children and infants included.",
+      "group": "number_of_passengers"
+    },
+    "infants_on_lap": {
+      "type": "number",
+      "description": "Parameter defines the number of infants (under 2) on lap: up to 1 for each passenger aged 12 or older. Expedia searches flights for up to 9 passengers, children and infants included.",
+      "group": "number_of_passengers"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        [
+          "1",
+          "Recommended (default)"
+        ],
+        [
+          "2",
+          "Price: low to high"
+        ],
+        [
+          "3",
+          "Earliest departure"
+        ],
+        [
+          "4",
+          "Earliest arrival"
+        ],
+        [
+          "5",
+          "Shortest duration"
+        ],
+        [
+          "6",
+          "Price: high to low"
+        ],
+        [
+          "7",
+          "Latest departure"
+        ],
+        [
+          "8",
+          "Latest arrival"
+        ],
+        [
+          "9",
+          "Longest duration"
+        ]
+      ],
+      "description": "Parameter defines the sorting of the results. Available options: `1` - Recommended (default) `2` - Price: low to high `3` - Earliest departure `4` - Earliest arrival `5` - Shortest duration `6` - Price: high to low `7` - Latest departure `8` - Latest arrival `9` - Longest duration",
+      "group": "sorting"
+    },
+    "stops": {
+      "type": "select",
+      "options": [
+        [
+          0,
+          "Any number of stops (default)"
+        ],
+        [
+          1,
+          "Nonstop only"
+        ],
+        [
+          2,
+          "1 stop or fewer"
+        ],
+        [
+          3,
+          "2 stops or fewer"
+        ]
+      ],
+      "description": "Parameter defines the number of stops of the flights. Available options: `0` - Any number of stops (default) `1` - Nonstop only `2` - 1 stop or fewer `3` - 2 stops or fewer",
+      "group": "advanced_filters"
+    },
+    "include_airlines": {
+      "description": "Parameter defines the airlines of the flights, as a comma-separated list of up to 40 2-character IATA airline codes (e.g., `DL,UA` for Delta or United flights).",
+      "group": "advanced_filters"
+    },
+    "facet": {
+      "description": "Parameter defines Expedia's filters to apply, like departure and arrival times, airports, layover airports, preferred classes, the total travel time, or travel and baggage options. It's a list of filter IDs separated by `||` (e.g., `DEPARTURE_TIME:MORNING||LAYOVER_AIRPORT:ORD`), up to 30. Filter IDs are available in `filters[].options[].id` of the results.",
+      "group": "advanced_filters"
+    },
+    "departure_token": {
+      "description": "Parameter is used to get the return flights of a round trip, with the `departure_token` of a departing flight or fare. It must be used with the search parameters of the departing flight.",
+      "group": "next_flights"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, with up to 25 flights, and `2` is the 2nd and last page, with all the other flights).",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `expedia_flights` to use the Expedia Flights API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Expedia Flights results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}
