@@ -1,0 +1,124 @@
+{
+  "engine": "trustpilot",
+  "params": {
+    "q": {
+      "required": true,
+      "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Trustpilot search: a company name, a website, or a kind of business (e.g., `coffee`, `Amazon`, or `bike repair london`). Like on Trustpilot, searching for the website of a company (e.g., `tesla.com`) returns the company's reviews, as with our Trustpilot Reviews API.",
+      "group": "search_query"
+    },
+    "trustpilot_domain": {
+      "type": "select",
+      "options": [
+        "trustpilot.com",
+        "au.trustpilot.com",
+        "ca.trustpilot.com",
+        "ie.trustpilot.com",
+        "nz.trustpilot.com",
+        "uk.trustpilot.com",
+        "dk.trustpilot.com",
+        "nl-be.trustpilot.com",
+        "nl.trustpilot.com",
+        "fi.trustpilot.com",
+        "fr-be.trustpilot.com",
+        "fr.trustpilot.com",
+        "at.trustpilot.com",
+        "de.trustpilot.com",
+        "ch.trustpilot.com",
+        "it.trustpilot.com",
+        "jp.trustpilot.com",
+        "no.trustpilot.com",
+        "pl.trustpilot.com",
+        "br.trustpilot.com",
+        "pt.trustpilot.com",
+        "es.trustpilot.com",
+        "se.trustpilot.com"
+      ],
+      "description": "Parameter defines the Trustpilot domain to use. The domain sets the language of the results, and ranks companies of its country higher (e.g., `uk.trustpilot.com` for English (United Kingdom), or `de.trustpilot.com` for German (Germany)). It defaults to `trustpilot.com`. Head to the Trustpilot domains page for a full list of supported Trustpilot domains.",
+      "group": "localization"
+    },
+    "company_location": {
+      "description": "Parameter defines the location of the companies to search for, like Trustpilot's Location filter. It can be a city, a region, or a ZIP code (e.g., `New York`, `London`, or `10001`). Trustpilot also returns companies near the location, and ignores locations it can't find.",
+      "group": "advanced_filters"
+    },
+    "min_rating": {
+      "type": "select",
+      "options": [
+        "3.0",
+        "4.0",
+        "4.5"
+      ],
+      "description": "Parameter defines the minimum TrustScore of the companies. Trustpilot filters by the star rating of the companies (`stars` in the results): their TrustScore rounded to the nearest half star. For example, `4.5` also returns companies with a TrustScore of `4.3`, which have 4.5 stars. Available options: `3.0` - 3+ `4.0` - 4+ `4.5` - 4.5+",
+      "group": "advanced_filters"
+    },
+    "min_reviews": {
+      "type": "select",
+      "options": [
+        [
+          "25",
+          "25+"
+        ],
+        [
+          "50",
+          "50+"
+        ],
+        [
+          "100",
+          "100+"
+        ],
+        [
+          "250",
+          "250+"
+        ],
+        [
+          "500",
+          "500+"
+        ]
+      ],
+      "description": "Parameter defines the minimum number of reviews of the companies. Available options: `25` - 25+ `50` - 50+ `100` - 100+ `250` - 250+ `500` - 500+",
+      "group": "advanced_filters"
+    },
+    "claimed": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show companies that claimed their Trustpilot profile. It can be set to `true` or `false` (default).",
+      "group": "advanced_filters"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Trustpilot returns up to 10 results per page.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `trustpilot` to use the Trustpilot API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Trustpilot results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "engine": "vrbo",
+  "params": {
+    "q": {
+      "description": "Parameter defines the destination to search for. You can use anything that you would use in a regular Vrbo search: a city, a region, a neighborhood, or a landmark (e.g., `Destin, Florida`, `Lake Tahoe`, or `Paris, France`). Either q or region\\_id should be set.",
+      "group": "search_query"
+    },
+    "region_id": {
+      "description": "Parameter defines the Vrbo ID of the destination to search for (e.g., `6906` for Destin, Florida). It's the `regionId` of Vrbo search URLs. It searches the exact destination, while Vrbo can match q to a different place. Either q or region\\_id should be set.",
+      "group": "search_query"
+    },
+    "locale": {
+      "type": "select",
+      "options": [
+        "en-us",
+        "en-au",
+        "de-at",
+        "pt-br",
+        "en-ca",
+        "fr-ca",
+        "da-dk",
+        "fi-fi",
+        "el-gr",
+        "it-it",
+        "ja-jp",
+        "es-mx",
+        "nl-nl",
+        "en-nz",
+        "no-no",
+        "pt-pt",
+        "en-sg",
+        "es-es",
+        "sv-se",
+        "en-gb"
+      ],
+      "description": "Parameter defines the Vrbo site to use, as the locale in its URLs (e.g., `en-gb` for `www.vrbo.com/en-gb`). Each site has a single language and currency, which the results are in. It defaults to `en-us`. Available options: `en-us` - United States - English (USD) `en-au` - Australia - English (AUD) `de-at` - Austria - German (EUR) `pt-br` - Brazil - Portuguese (BRL) `en-ca` - Canada - English (CAD) `fr-ca` - Canada - French (CAD) `da-dk` - Denmark - Danish (DKK) `fi-fi` - Finland - Finnish (EUR) `el-gr` - Greece - Greek (EUR) `it-it` - Italy - Italian (EUR) `ja-jp` - Japan - Japanese (JPY) `es-mx` - Mexico - Spanish (MXN) `nl-nl` - Netherlands - Dutch (EUR) `en-nz` - New Zealand - English (NZD) `no-no` - Norway - Norwegian (NOK) `pt-pt` - Portugal - Portuguese (EUR) `en-sg` - Singapore - English (SGD) `es-es` - Spain - Spanish (EUR) `sv-se` - Sweden - Swedish (SEK) `en-gb` - United Kingdom - English (GBP)",
+      "group": "localization"
+    },
+    "check_in_date": {
+      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-14`). It must be used together with check\\_out\\_date. When dates aren't set, Vrbo prices each property for dates it suggests, and finds far fewer properties.",
+      "group": "dates_and_guests"
+    },
+    "check_out_date": {
+      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-17`). It must be used together with check\\_in\\_date, and be later than it.",
+      "group": "dates_and_guests"
+    },
+    "adults": {
+      "type": "number",
+      "description": "Parameter defines the number of adults, from `1` to `50`. It defaults to `2`.",
+      "group": "dates_and_guests"
+    },
+    "children": {
+      "type": "number",
+      "description": "Parameter defines the number of children, from `0` (default) to `20`. Their ages must be set with children\\_ages.",
+      "group": "dates_and_guests"
+    },
+    "children_ages": {
+      "description": "Parameter defines the age of each child, from `0` to `17`. It's a comma-separated list of ages (e.g., `5` for one child, or `5,9` for two children). When children isn't set, it's the number of ages.",
+      "group": "dates_and_guests"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        "recommended",
+        "price_low_to_high",
+        "price_high_to_low",
+        "guest_rating",
+        "review_count"
+      ],
+      "description": "Parameter defines the sorting of the results. It defaults to `recommended`. Available options: `recommended` - Recommended `price_low_to_high` - Price: low to high `price_high_to_low` - Price: high to low `guest_rating` - Guest rating `review_count` - Number of reviews",
+      "group": "advanced_filters"
+    },
+    "min_price": {
+      "type": "number",
+      "description": "Parameter defines the minimum total price of the stay, including fees, like Vrbo's price filter (e.g., `500`). It's in the currency of the locale.",
+      "group": "advanced_filters"
+    },
+    "max_price": {
+      "type": "number",
+      "description": "Parameter defines the maximum total price of the stay, including fees, like Vrbo's price filter (e.g., `2000`). It's in the currency of the locale.",
+      "group": "advanced_filters"
+    },
+    "bedrooms": {
+      "type": "number",
+      "description": "Parameter defines the minimum number of bedrooms.",
+      "group": "advanced_filters"
+    },
+    "bathrooms": {
+      "type": "number",
+      "description": "Parameter defines the minimum number of bathrooms.",
+      "group": "advanced_filters"
+    },
+    "beds": {
+      "type": "number",
+      "description": "Parameter defines the minimum number of beds.",
+      "group": "advanced_filters"
+    },
+    "property_types": {
+      "description": "Parameter defines the property types to show. It's a comma-separated list of options (e.g., `house,cabin`). Available options: `house` - House `apartment_or_condo` - Apartment or condo `cabin` - Cabin `cottage` - Cottage `villa` - Villa `estate` - Estate `guest_house` - Guest house `chalet` - Chalet `lodge` - Lodge `resort` - Resort `hotel` - Hotel `castle` - Castle `boat` - Boat `houseboat` - Houseboat `rv` - RV",
+      "group": "advanced_filters"
+    },
+    "amenities": {
+      "description": "Parameter defines the amenities the properties must have. It's a comma-separated list of options (e.g., `wifi,pool,hot_tub`). Available options: `wifi` - Internet or WiFi `kitchen` - Kitchen `air_conditioning` - Air conditioning `washer` - Washer `dryer` - Dryer `parking` - Parking `pool` - Pool `private_pool` - Private pool `heated_pool` - Heated pool `hot_tub` - Hot tub `tv` - TV `fireplace` - Fireplace `grill` - Grill `balcony` - Balcony `patio_or_deck` - Patio or deck `garden_or_backyard` - Garden or backyard `outdoor_space` - Outdoor space `dining_room` - Dining room `living_room` - Living room `dishwasher` - Dishwasher `microwave` - Microwave `oven` - Oven `stove` - Stove `iron` - Iron and board `bed_linens` - Bed linens provided `king_bed` - King-sized bed `crib` - Crib `high_chair` - Kids' high chair `ev_charger` - Electric vehicle charging available `smoke_detector` - Smoke detector `carbon_monoxide_detector` - Carbon-monoxide detector",
+      "group": "advanced_filters"
+    },
+    "accessibility_features": {
+      "description": "Parameter defines the accessibility features the properties must have. It's a comma-separated list of options (e.g., `wheelchair_accessible,elevator`). Available options: `wheelchair_accessible` - Wheelchair accessible `single_level` - Single-level property `stair_free_entrance` - Stair-free path to entrance `elevator` - Elevator `accessible_path` - Accessible path of travel `handrails` - Handrail in stairway or hallway `entrance_ramp` - Entrance ramp `accessible_parking` - Accessible parking `accessible_van_parking` - Accessible van parking `accessible_pool` - Accessible pool",
+      "group": "advanced_filters"
+    },
+    "house_rules": {
+      "description": "Parameter defines the house rules the properties must have. It's a comma-separated list of options (e.g., `pets_allowed,children_allowed`). Available options: `pets_allowed` - Pets allowed `no_pets` - No pets allowed `children_allowed` - Children welcome `events_allowed` - Events allowed `smoking_allowed` - Smoking allowed",
+      "group": "advanced_filters"
+    },
+    "location_types": {
+      "description": "Parameter defines the locations of the properties, like Vrbo's location and beach access filters. It's a comma-separated list of options (e.g., `waterfront,on_the_beach`). Available options: `downtown` - Downtown `waterfront` - Waterfront `oceanfront` - Oceanfront `on_the_beach` - On the beach `near_the_beach` - Near the beach `lake` - Lake `mountains` - Mountains `ski_in_ski_out` - Ski-in/ski-out `rural` - Rural `village` - Village `golf_course` - Golf course",
+      "group": "advanced_filters"
+    },
+    "rating": {
+      "type": "select",
+      "options": [
+        [
+          "9",
+          "Wonderful 9+"
+        ],
+        [
+          "8",
+          "Very good 8+"
+        ],
+        [
+          "7",
+          "Good 7+"
+        ]
+      ],
+      "description": "Parameter defines the minimum guest rating of the properties, out of 10. Available options: `9` - Wonderful 9+ `8` - Very good 8+ `7` - Good 7+",
+      "group": "advanced_filters"
+    },
+    "premier_host": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show properties of Premier Hosts, hosts Vrbo recognizes for great experiences. It can be set to `true` or `false` (default).",
+      "group": "booking_options"
+    },
+    "instant_confirmation": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show properties that can be booked without waiting for the host's approval. It can be set to `true` or `false` (default).",
+      "group": "booking_options"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Vrbo returns up to 50 results per page.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `vrbo` to use the Vrbo API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Vrbo results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

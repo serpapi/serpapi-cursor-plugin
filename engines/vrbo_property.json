@@ -1,0 +1,92 @@
+{
+  "engine": "vrbo_property",
+  "params": {
+    "property_id": {
+      "required": true,
+      "description": "Parameter defines the ID of the Vrbo property (e.g., `19625233`). It's the `property_id` of the Vrbo Search API results, and the `expediaPropertyId` of Vrbo's property links (e.g., `https://www.vrbo.com/274?expediaPropertyId=19625233`).",
+      "group": "search_query"
+    },
+    "locale": {
+      "type": "select",
+      "options": [
+        "en-us",
+        "en-au",
+        "de-at",
+        "pt-br",
+        "en-ca",
+        "fr-ca",
+        "da-dk",
+        "fi-fi",
+        "el-gr",
+        "it-it",
+        "ja-jp",
+        "es-mx",
+        "nl-nl",
+        "en-nz",
+        "no-no",
+        "pt-pt",
+        "en-sg",
+        "es-es",
+        "sv-se",
+        "en-gb"
+      ],
+      "description": "Parameter defines the Vrbo site to use, as the locale in its URLs (e.g., `en-gb` for `www.vrbo.com/en-gb`). Each site has a single language and currency, which the results are in. It defaults to `en-us`. Available options: `en-us` - United States - English (USD) `en-au` - Australia - English (AUD) `de-at` - Austria - German (EUR) `pt-br` - Brazil - Portuguese (BRL) `en-ca` - Canada - English (CAD) `fr-ca` - Canada - French (CAD) `da-dk` - Denmark - Danish (DKK) `fi-fi` - Finland - Finnish (EUR) `el-gr` - Greece - Greek (EUR) `it-it` - Italy - Italian (EUR) `ja-jp` - Japan - Japanese (JPY) `es-mx` - Mexico - Spanish (MXN) `nl-nl` - Netherlands - Dutch (EUR) `en-nz` - New Zealand - English (NZD) `no-no` - Norway - Norwegian (NOK) `pt-pt` - Portugal - Portuguese (EUR) `en-sg` - Singapore - English (SGD) `es-es` - Spain - Spanish (EUR) `sv-se` - Sweden - Swedish (SEK) `en-gb` - United Kingdom - English (GBP)",
+      "group": "localization"
+    },
+    "check_in_date": {
+      "description": "Parameter defines the check-in date of the stay to price. The format is **YYYY-MM-DD** (e.g., `2027-01-14`). It must be used together with check\\_out\\_date. When dates aren't set, Vrbo prices the property for dates it suggests.",
+      "group": "dates_and_guests"
+    },
+    "check_out_date": {
+      "description": "Parameter defines the check-out date of the stay to price. The format is **YYYY-MM-DD** (e.g., `2027-01-17`). It must be used together with check\\_in\\_date, and be later than it.",
+      "group": "dates_and_guests"
+    },
+    "adults": {
+      "type": "number",
+      "description": "Parameter defines the number of adults, from `1` to `50`. It defaults to `2`.",
+      "group": "dates_and_guests"
+    },
+    "children": {
+      "type": "number",
+      "description": "Parameter defines the number of children, from `0` (default) to `20`. Their ages must be set with children\\_ages.",
+      "group": "dates_and_guests"
+    },
+    "children_ages": {
+      "description": "Parameter defines the age of each child, from `0` to `17`. It's a comma-separated list of ages (e.g., `5` for one child, or `5,9` for two children). When children isn't set, it's the number of ages.",
+      "group": "dates_and_guests"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `vrbo_property` to use the Vrbo Property API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Vrbo Property results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

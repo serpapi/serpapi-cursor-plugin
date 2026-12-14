@@ -56,11 +56,11 @@
       "group": "localization"
     },
     "check_in_date": {
-      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-06`). It must be used together with check\\_out\\_date. When dates aren't set, Expedia returns prices for a 1-night stay two weeks ahead. These dates are available in `check_in_date` and `check_out_date` of each result.",
+      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-14`). It must be used together with check\\_out\\_date. When dates aren't set, Expedia returns prices for a 1-night stay two weeks ahead. These dates are available in `check_in_date` and `check_out_date` of each result.",
       "group": "dates_and_guests"
     },
     "check_out_date": {
-      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-08`). It must be used together with check\\_in\\_date, and be later than it.",
+      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-16`). It must be used together with check\\_in\\_date, and be later than it.",
       "group": "dates_and_guests"
     },
     "adults": {

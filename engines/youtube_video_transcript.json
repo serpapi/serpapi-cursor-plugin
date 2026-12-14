@@ -222,12 +222,12 @@
         "zu",
         "und"
       ],
-      "description": "Parameter defines the language to use for the YouTube video transcript. It accepts a language code, which may be a two-letter or extended code (e.g., `en` for English, `es-ES` for Spanish (Spain), or `zh-Hans` for Simplified Chinese). If no language is provided, the default language will be English (`en`). If the requested language code is not available for the video, the first available language for the transcript will be used instead. Head to the YouTube Video Transcript Languages page for a full list of supported YouTube Video Transcript languages.",
+      "description": "Parameter defines the language to use for the YouTube video transcript. It accepts a language code, which may be a two-letter or extended code (e.g., `en` for English, `es-ES` for Spanish (Spain), or `zh-Hans` for Simplified Chinese). If no language is provided, the default language will be English (`en`). If the video has no transcript in the requested language, its default transcript is returned instead, marked as `selected` in `available_transcripts`. Head to the YouTube Video Transcript Languages page for a full list of supported YouTube Video Transcript languages.",
       "group": "localization"
     },
     "title": {
       "required": false,
-      "description": "Parameter is used to get the specific transcript using the transcript title, e.g. `Twitch Chat - Simple`.",
+      "description": "Parameter is used to get the specific transcript using the transcript title, e.g. `Twitch Chat - Simple`. If the video has no transcript with this title in the requested language, its default transcript is returned instead, marked as `selected` in `available_transcripts`.",
       "group": "advanced_parameters"
     },
     "type": {
@@ -235,7 +235,7 @@
       "options": [
         "asr"
       ],
-      "description": "Parameter is used to get the transcript type. E.g: `asr` for automatic speech recognition (auto-generated) transcript.",
+      "description": "Parameter is used to get the transcript type. E.g: `asr` for automatic speech recognition (auto-generated) transcript. If the video has no transcript of this type in the requested language, its default transcript is returned instead, marked as `selected` in `available_transcripts`.",
       "group": "advanced_parameters"
     }
   },

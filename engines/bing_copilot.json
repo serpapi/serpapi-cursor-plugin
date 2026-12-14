@@ -3,7 +3,7 @@
   "params": {
     "q": {
       "required": true,
-      "description": "Parameter defines the search query for Bing Copilot. You can use anything that you would use in a regular Bing Copilot search. Parameter length can not exceed 4000 characters once URL-encoded. A space takes 1 character, most punctuation 3, and a non-ASCII character 6 or more. Bing Copilot also refuses shorter queries it finds too long. That limit depends on the text, not on a fixed number of characters: Japanese, Chinese and Thai queries can be refused from about 165 characters. Such a search returns an error.",
+      "description": "Parameter defines the search query for Bing Copilot. You can use anything that you would use in a regular Bing Copilot search. Parameter length can not exceed 4000 characters once URL-encoded. A space takes 1 character, most punctuation 3, and a non-ASCII character 6 or more.",
       "group": "search_query"
     },
     "location": {

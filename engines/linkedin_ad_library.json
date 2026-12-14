@@ -29,11 +29,11 @@
       "group": "date_range"
     },
     "start_date": {
-      "description": "Parameter defines the start date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-11-06`). It must be used together with end\\_date. LinkedIn Ad Library only searches ads from the last year, so the date must be within the last year and in the past. Earlier or future dates return no ads.",
+      "description": "Parameter defines the start date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-11-14`). It must be used together with end\\_date. LinkedIn Ad Library only searches ads from the last year, so the date must be within the last year and in the past. Earlier or future dates return no ads.",
       "group": "date_range"
     },
     "end_date": {
-      "description": "Parameter defines the end date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-12-05`). It must be used together with start\\_date, and be later than it. The date must be in the past: an end date of today returns no ads.",
+      "description": "Parameter defines the end date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-12-13`). It must be used together with start\\_date, and be later than it. The date must be in the past: an end date of today returns no ads.",
       "group": "date_range"
     },
     "impressions_min": {

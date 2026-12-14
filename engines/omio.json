@@ -98,11 +98,11 @@
     },
     "outbound_date": {
       "required": true,
-      "description": "Parameter defines the outbound date. The format is **YYYY-MM-DD** (e.g., `2026-12-13`).",
+      "description": "Parameter defines the outbound date. The format is **YYYY-MM-DD** (e.g., `2026-12-21`).",
       "group": "dates_and_times"
     },
     "return_date": {
-      "description": "Parameter defines the return date, for a round trip. The format is **YYYY-MM-DD** (e.g., `2026-12-16`). It can't be earlier than outbound\\_date. Round trip results are the outbound journeys, with the outbound price. Use the `departure_token` of a journey to get its return journeys.",
+      "description": "Parameter defines the return date, for a round trip. The format is **YYYY-MM-DD** (e.g., `2026-12-24`). It can't be earlier than outbound\\_date. Round trip results are the outbound journeys, with the outbound price. Use the `departure_token` of a journey to get its return journeys.",
       "group": "dates_and_times"
     },
     "outbound_time": {

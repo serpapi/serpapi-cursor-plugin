@@ -1,0 +1,166 @@
+{
+  "engine": "naver_flights",
+  "params": {
+    "departure_id": {
+      "description": "Parameter defines the departure airport or city. It's a 3-letter IATA airport code (e.g., `ICN` for Incheon International Airport), or the code of a city for all its airports (e.g., `SEL` for Seoul: Incheon and Gimpo). A code that is a city and one of its airports is the city, like in the search box of Naver Flights (e.g., `BKK` for Bangkok: Suvarnabhumi and Don Mueang). Head to the Naver Flights cities page for the codes of the cities. Parameter is required, unless type is `3` (Multi-city).",
+      "group": "search_query"
+    },
+    "arrival_id": {
+      "description": "Parameter defines the arrival airport or city. Its format is the same as departure\\_id's (e.g., `NRT` for Narita International Airport, or `TYO` for Tokyo: Narita and Haneda). Naver Flights lists flights within South Korea (e.g., `GMP` to `CJU`) differently: each flight in each seat class, and each way of a round trip apart, in `flights` and `return_flights`. Parameter is required, unless type is `3` (Multi-city).",
+      "group": "search_query"
+    },
+    "type": {
+      "type": "select",
+      "options": [
+        [
+          "1",
+          "Round trip (default) - 1"
+        ],
+        [
+          "2",
+          "One way - 2"
+        ],
+        [
+          "3",
+          "Multi-city - 3"
+        ]
+      ],
+      "description": "Parameter defines the type of the flights. Available options: `1` - Round trip (default) `2` - One way `3` - Multi-city When this parameter is set to `3`, use multi\\_city\\_json to set the flights.",
+      "group": "advanced_naver_flights_parameters"
+    },
+    "outbound_date": {
+      "description": "Parameter defines the outbound date. The format is YYYY-MM-DD (e.g., `2027-01-14`). Parameter is required when type is `1` (Round trip) or `2` (One way). Parameter can't be used when type is `3` (Multi-city). Use `date` inside multi\\_city\\_json instead.",
+      "group": "advanced_naver_flights_parameters"
+    },
+    "return_date": {
+      "description": "Parameter defines the return date. The format is YYYY-MM-DD (e.g., `2027-01-19`). Parameter is required when type is `1` (Round trip). Parameter can't be used when type is `2` (One way) or `3` (Multi-city).",
+      "group": "advanced_naver_flights_parameters"
+    },
+    "travel_class": {
+      "type": "select",
+      "options": [
+        [
+          1,
+          "Economy (default) - 1"
+        ],
+        [
+          2,
+          "Premium economy - 2"
+        ],
+        [
+          3,
+          "Business - 3"
+        ],
+        [
+          4,
+          "First - 4"
+        ]
+      ],
+      "description": "Parameter defines the travel class. Available options: `1` - Economy (default) `2` - Premium economy `3` - Business `4` - First Flights within South Korea only have `1` (Economy: 일반석, 할인석, and 특가석 seats) and `3` (Business: 비즈니스석). Like Naver Flights, the API lists them in every seat class when this parameter isn't set.",
+      "group": "advanced_naver_flights_parameters"
+    },
+    "multi_city_json": {
+      "description": "Parameter defines the flights of a multi-city trip. It's a JSON array of 2 to 4 flights, each with: `departure_id` - Departure airport or city, in the format of departure\\_id. `arrival_id` - Arrival airport or city, in the format of arrival\\_id. `date` - Date of the flight, in the format of outbound\\_date. Example: `[{\"departure_id\":\"ICN\",\"arrival_id\":\"NRT\",\"date\":\"2027-01-14\"},{\"departure_id\":\"NRT\",\"arrival_id\":\"HKG\",\"date\":\"2027-01-18\"},{\"departure_id\":\"HKG\",\"arrival_id\":\"ICN\",\"date\":\"2027-01-22\"}]` Naver Flights only searches multi-city trips of international flights: each flight needs an airport outside South Korea.",
+      "group": "advanced_naver_flights_parameters"
+    },
+    "adults": {
+      "type": "number",
+      "description": "Parameter defines the number of adults: passengers aged 12 and older, or 13 and older on flights within South Korea. Default to `1`. adults and children can add up to 9 passengers.",
+      "group": "number_of_passengers"
+    },
+    "children": {
+      "type": "number",
+      "description": "Parameter defines the number of children: passengers aged 2 to 11, or 2 to 12 on flights within South Korea. Default to `0`.",
+      "group": "number_of_passengers"
+    },
+    "infants_on_lap": {
+      "type": "number",
+      "description": "Parameter defines the number of infants under 24 months. Infants fly on the lap of an adult, so there can't be more infants than adults. Default to `0`.",
+      "group": "number_of_passengers"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        [
+          "2",
+          "Price - 2"
+        ],
+        [
+          "3",
+          "Departure time - 3"
+        ],
+        [
+          "5",
+          "Duration - 5"
+        ]
+      ],
+      "description": "Parameter defines the order of the flights, with the codes of the Google Flights API. Available options: `2` - Price `3` - Departure time `5` - Duration Like Naver Flights, the API sorts international flights by price (`2`), and flights within South Korea by departure time (`3`), by default.",
+      "group": "sorting"
+    },
+    "stops": {
+      "type": "select",
+      "options": [
+        [
+          0,
+          "Any number of stops (default) - 0"
+        ],
+        [
+          1,
+          "Nonstop only - 1"
+        ],
+        [
+          2,
+          "1 stop or fewer - 2"
+        ]
+      ],
+      "description": "Parameter defines the number of stops of the flights. Available options: `0` - Any number of stops (default) `1` - Nonstop only `2` - 1 stop or fewer Flights within South Korea are all nonstop.",
+      "group": "advanced_filters"
+    },
+    "include_airlines": {
+      "description": "Parameter defines the airlines of the flights. It's a comma-separated list of 2-character IATA airline codes (e.g., `KE,OZ` for Korean Air and Asiana Airlines).",
+      "group": "advanced_filters"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, etc.). Like Naver Flights, each page has up to 200 flights, `popular_flights` are only on the first page, and `serpapi_pagination.next` is only present when there's a next page.",
+      "group": "pagination"
+    },
+    "session_token": {
+      "description": "Parameter defines the token that keeps the same Naver Flights search between pages. Naver Flights searches again a few minutes after a search, so without it, the next pages can repeat or skip flights. It's returned in `serpapi_pagination.session_token`, and the links of `serpapi_pagination` already include it. The token **expires 10 to 15 minutes** after the search it comes from, when Naver Flights drops that search. Expired tokens have no effect.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `naver_flights` to use the Naver Flights API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Naver Flights results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

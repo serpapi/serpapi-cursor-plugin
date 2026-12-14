@@ -1,0 +1,246 @@
+{
+  "engine": "uber_eats",
+  "params": {
+    "q": {
+      "required": true,
+      "description": "Parameter defines the search query. You can use anything that you would use in a regular Uber Eats search (e.g., `coffee`, `pizza`, or `milk`). Uber Eats accepts queries of up to 200 bytes: 200 characters in English, fewer in other scripts.",
+      "group": "search_query"
+    },
+    "location": {
+      "type": "location",
+      "description": "Parameter defines the place to search stores around, like the delivery address set on Uber Eats (e.g., `Austin, Texas, United States` or `Warsaw, Masovian Voivodeship, Poland`). The search uses the GPS coordinates of the location, so a city or a neighborhood works best. Defaults to `New York, New York, United States`. Head to the /locations.json API for the supported locations. It can't be used with lat and lon.",
+      "group": "geographic_location"
+    },
+    "lat": {
+      "type": "number",
+      "description": "Parameter defines the GPS latitude of the place to search stores around (e.g., `40.8667291`). It's required with lon, and can't be used with location.",
+      "group": "geographic_location"
+    },
+    "lon": {
+      "type": "number",
+      "description": "Parameter defines the GPS longitude of the place to search stores around (e.g., `-73.9210574`). It's required with lat, and can't be used with location.",
+      "group": "geographic_location"
+    },
+    "locale": {
+      "type": "select",
+      "options": [
+        "ar",
+        "ar-en",
+        "au",
+        "au-fr",
+        "be",
+        "be-en",
+        "be-nl",
+        "ca",
+        "ca-fr",
+        "ca-zh",
+        "ch",
+        "ch-de",
+        "ch-fr",
+        "ch-it",
+        "cl",
+        "cl-en",
+        "co",
+        "co-en",
+        "cr",
+        "cr-en",
+        "de",
+        "de-en",
+        "dk",
+        "dk-en",
+        "do",
+        "do-en",
+        "ec",
+        "ec-en",
+        "es",
+        "es-en",
+        "fi",
+        "fi-en",
+        "fr",
+        "fr-en",
+        "gb",
+        "gb-zh",
+        "gt",
+        "gt-en",
+        "ie",
+        "it",
+        "it-en",
+        "jp",
+        "jp-en",
+        "ke",
+        "lk",
+        "lu",
+        "lu-de",
+        "mx",
+        "mx-en",
+        "nl",
+        "nl-en",
+        "no",
+        "no-en",
+        "nz",
+        "pa",
+        "pa-en",
+        "pe",
+        "pe-en",
+        "pl",
+        "pl-en",
+        "pt",
+        "pt-en",
+        "se",
+        "se-en",
+        "sv",
+        "sv-en",
+        "tr",
+        "tw",
+        "tw-en",
+        "us-ar",
+        "us-de",
+        "us-es",
+        "us-fr",
+        "us-ja",
+        "us-ko",
+        "us-pt",
+        "us-zh",
+        "za"
+      ],
+      "description": "Parameter defines the country and language of the Uber Eats site to search on, like in its URLs (e.g., `pl-en` for Poland in English, as in `ubereats.com/pl-en`). The text of the results and the links of the stores are in this locale. Without it, the search is on the United States site in English. Head to the Uber Eats locales page for the supported locales.",
+      "group": "localization"
+    },
+    "store_type": {
+      "type": "select",
+      "options": [
+        "all",
+        "restaurant",
+        "grocery",
+        "retail",
+        "alcohol"
+      ],
+      "description": "Parameter defines the type of stores to search. By default, Uber Eats searches all types of stores, and for some product searches (e.g., `dog food`), it returns the stores of `grocery`. `grocery` covers grocery, convenience, pet, and flower stores, `retail` covers stores like Ace Hardware or Staples, and `alcohol` covers the stores selling alcohol. It can't be used with pickup, as Uber Eats shows all types of stores for pickup. Available options: `all` - All `restaurant` - Restaurant `grocery` - Grocery `retail` - Retail `alcohol` - Alcohol",
+      "group": "advanced_filters"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        "recommended",
+        "rating",
+        "delivery_time",
+        "distance"
+      ],
+      "description": "Parameter defines the order of the stores, like the Sort filter of Uber Eats. Uber Eats sorts the stores of each page separately, and puts the stores that take orders first. `delivery_time` can't be used with pickup, and `distance` can only be used with it. With pickup, Uber Eats returns the same order for `rating` as for `distance`. `rating` can't be used with store\\_type `grocery` or `alcohol`, as Uber Eats doesn't sort these stores by rating. Defaults to `recommended`. Available options: `recommended` - Recommended `rating` - Rating `delivery_time` - Earliest arrival `distance` - Distance",
+      "group": "advanced_filters"
+    },
+    "min_rating": {
+      "type": "select",
+      "options": [
+        [
+          "3",
+          "3+"
+        ],
+        "3.5",
+        [
+          "4",
+          "4+"
+        ],
+        "4.5",
+        "5"
+      ],
+      "description": "Parameter defines the minimum rating of the stores, like the Rating filter of Uber Eats. Available options: `3` - 3+ `3.5` - 3.5+ `4` - 4+ `4.5` - 4.5+ `5` - 5",
+      "group": "advanced_filters"
+    },
+    "max_delivery_fee": {
+      "type": "select",
+      "options": [
+        [
+          "1",
+          "1st step (lowest fee)"
+        ],
+        [
+          "2",
+          "2nd step"
+        ],
+        [
+          "3",
+          "3rd step"
+        ],
+        [
+          "4",
+          "4th step (highest fee)"
+        ]
+      ],
+      "description": "Parameter defines the maximum delivery fee of the stores, as one of the 4 steps of the Delivery fee filter of Uber Eats. The amounts of the steps depend on the country (e.g., `$2`, `$3`, `$4`, and `$4+` in the United States), and are in the `filters` of the results. It can't be used with pickup. Available options: `1` - 1st step (lowest fee) `2` - 2nd step `3` - 3rd step `4` - 4th step (highest fee)",
+      "group": "advanced_filters"
+    },
+    "price_range": {
+      "description": "Parameter defines the price ranges of the stores, like the Price filter of Uber Eats. Several price ranges are separated by commas (e.g., `1,2`). It can't be used with store\\_type `grocery` or `alcohol`, as Uber Eats has no Price filter for these stores. Available options: `1` - $ `2` - $$ `3` - $$$ `4` - $$$$",
+      "group": "advanced_filters"
+    },
+    "deals": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show the stores with offers (e.g., `Buy 1, get 1`), like the Offers filter of Uber Eats. It can be set to `true` or `false` (default).",
+      "group": "advanced_filters"
+    },
+    "fastest": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show the stores delivering in under 30 minutes, like the Under 30 min filter of Uber Eats. It can be set to `true` or `false` (default).",
+      "group": "advanced_filters"
+    },
+    "pickup": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show the stores offering pickup, with their pickup time and distance instead of their delivery time and fee, like switching Uber Eats from Delivery to Pickup. It can be set to `true` or `false` (default).",
+      "group": "advanced_filters"
+    },
+    "best_overall": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show the stores Uber Eats rates the best, like the Best overall filter of Uber Eats. It can be set to `true` or `false` (default). It can't be used with store\\_type `grocery` or `alcohol`, as Uber Eats has no Best overall filter for these stores.",
+      "group": "advanced_filters"
+    },
+    "benefits_eligible": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show the stores accepting benefits cards, like the Benefits eligible filter of Uber Eats in the United States. It can be set to `true` or `false` (default). It can't be used with pickup.",
+      "group": "advanced_filters"
+    },
+    "snap": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show the stores accepting SNAP EBT, like the SNAP filter of Uber Eats in the United States. It can be set to `true` or `false` (default). It can't be used with pickup.",
+      "group": "advanced_filters"
+    },
+    "page": {
+      "type": "number",
+      "description": "Parameter defines the page number of the results (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, etc.). Each page covers 80 stores. With pickup, there's a single page, as Uber Eats doesn't load more stores for pickup.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `uber_eats` to use the Uber Eats API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Uber Eats results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

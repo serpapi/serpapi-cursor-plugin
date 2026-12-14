@@ -1,0 +1,125 @@
+{
+  "engine": "lowes",
+  "params": {
+    "search_term": {
+      "required": true,
+      "description": "Parameter defines the search query. You can use anything that you would use in a regular Lowes.com search. Parameter length can not exceed 500 characters.",
+      "group": "search_query"
+    },
+    "store_id": {
+      "description": "Store ID to filter the products by a specific Lowe's store. Head to Lowe's Stores Locations for a full list of supported stores.",
+      "group": "localization"
+    },
+    "zip_code": {
+      "description": "5-digit US ZIP Code used to scope availability, pricing, and the selected store. When `store_id` is not set, the nearest Lowe's store to the ZIP Code is used. When used with store\\_id, zip\\_code must be that store's ZIP Code, as listed in Lowe's Stores Locations.",
+      "group": "localization"
+    },
+    "sort_method": {
+      "type": "select",
+      "options": [
+        "featured",
+        "bestSellers",
+        "priceLowToHigh",
+        "priceHighToLow",
+        "highestRated",
+        "newestArrivals"
+      ],
+      "description": "Parameter defines results sorted by different options. Available options: `featured` - Top Sellers (default) `bestSellers` - Most Popular `priceLowToHigh` - Price (Low to High) `priceHighToLow` - Price (High to Low) `highestRated` - Highest Rated `newestArrivals` - New Arrivals `priceLowToHigh` and `priceHighToLow` require store\\_id or zip\\_code.",
+      "group": "sorting"
+    },
+    "refinement": {
+      "description": "Parameter is used to refine the results. You can pass the `value` of a category/subcategory, filter option, or visual filter. Multiple values are separated by commas (e.g. `4294612886,982555940`). Refinement values can be obtained from the API response.",
+      "group": "filters"
+    },
+    "rating": {
+      "type": "select",
+      "options": [
+        [
+          "5",
+          "5 stars"
+        ],
+        [
+          "4",
+          "4 stars & up"
+        ],
+        [
+          "3",
+          "3 stars & up"
+        ],
+        [
+          "2",
+          "2 stars & up"
+        ],
+        [
+          "1",
+          "1 star & up"
+        ]
+      ],
+      "description": "Parameter filters the results to products rated at least this many stars. Available options: `1` to `5`. Lowe's applies this filter itself and may include a few products rated slightly lower (e.g. 3.8 for `4`).",
+      "group": "filters"
+    },
+    "min_price": {
+      "type": "number",
+      "description": "Parameter defines the lowest price of products to include. Accepts dollars with up to 2 decimal places (e.g. `20` or `19.99`).",
+      "group": "filters"
+    },
+    "max_price": {
+      "type": "number",
+      "description": "Parameter defines the highest price of products to include. Accepts dollars with up to 2 decimal places (e.g. `80` or `79.99`).",
+      "group": "filters"
+    },
+    "only_on_sale": {
+      "type": "checkbox",
+      "description": "Set to `true` to filter the results to only items that are on sale. Defaults to `false`. Requires store\\_id or zip\\_code.",
+      "group": "filters"
+    },
+    "free_shipping": {
+      "type": "checkbox",
+      "description": "Set to `true` to only include products with free delivery. Defaults to `false`. Requires store\\_id or zip\\_code.",
+      "group": "filters"
+    },
+    "include_out_of_stock": {
+      "type": "checkbox",
+      "description": "Set to `true` to allow out of stock items to be included in the results. Defaults to `false`.",
+      "group": "filters"
+    },
+    "page": {
+      "type": "number",
+      "description": "Value is used to get the items on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, etc.). Lowe's returns up to 25 pages of results.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `lowes` to use the Lowe's API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Lowe's results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}
