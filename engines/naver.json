@@ -7,7 +7,7 @@
       "group": "search_query"
     },
     "start": {
-      "description": "Parameter controls the offset of the organic results. This parameter defaults to 1 (except for the `web`). (e.g. The formula for all searches except the web is `start = (page number * 10) - 9` e.g. Page number 3 `(3 * 10) - 9 = 21`) The formula for the web will be `start = (page number * 15) - 29` e.g. Page number 3 `(3 * 15) - 29 = 16`.",
+      "description": "Parameter controls the offset of the organic results. This parameter defaults to 1 (except for the `web`). (e.g. The formula for all searches except the web is `start = (page number * 10) - 9` e.g. Page number 3 `(3 * 10) - 9 = 21`) The formula for the web will be `start = (page number * 15) - 29` e.g. Page number 3 `(3 * 15) - 29 = 16`. The formula for the news on mobile and tablet will be `start = (page number * 15) - 14` e.g. Page number 3 `(3 * 15) - 14 = 31`.",
       "group": "pagination"
     },
     "page": {
@@ -38,7 +38,7 @@
         "dd",
         [
           "0",
-          "Relevance (default)"
+          "Relevance"
         ],
         [
           "1",
@@ -79,11 +79,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

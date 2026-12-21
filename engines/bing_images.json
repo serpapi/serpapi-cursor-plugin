@@ -48,7 +48,7 @@
         "en-us",
         "es-us"
       ],
-      "description": "The market where the results come from (e.g. `en-US`). Typically, mkt is the country where the user is making the request from. However, it could be a different country if the user is not located in a country where Bing Images API delivers results. The market must be in the form -. For example, en-US. The string is case insensitive. For a list of possible market values, see Market Codes. NOTE: If known, you are encouraged to always specify the market. Specifying the market helps Bing route the request and return an appropriate and optimal response. If you specify a market that is not listed in Market Codes, Bing Images API uses a best fit market code based on an internal mapping that is subject to change. This parameter and the cc query parameter are mutually exclusive—do not specify both.",
+      "description": "The market where the results come from (e.g. `en-US`). Typically, mkt is the country where the user is making the request from. However, it could be a different country if the user is not located in a country where Bing Images API delivers results. The market must be in the form `-`. For example, en-US. The string is case insensitive. For a list of possible market values, see Market Codes. If known, you are encouraged to always specify the market. Specifying the market helps Bing route the request and return an appropriate and optimal response. If you specify a market that is not listed in Market Codes, Bing Images API uses a best fit market code based on an internal mapping that is subject to change. This parameter and the cc query parameter are mutually exclusive—do not specify both.",
       "group": "geographic_location"
     },
     "cc": {
@@ -112,7 +112,7 @@
         "large",
         "wallpaper"
       ],
-      "description": "Parameter is used for filtering images by size. It can be set to: `small` - Small `medium` - Medium `large` - Large `wallpaper` - Extra Large",
+      "description": "Parameter is used for filtering images by size. Available options: `small` - Small `medium` - Medium `large` - Large `wallpaper` - Extra Large",
       "group": "advanced_bing_images_parameters"
     },
     "color2": {
@@ -133,7 +133,7 @@
         "FGcls_GRAY",
         "FGcls_WHITE"
       ],
-      "description": "Parameter is used for filtering images by color. It can be set to: `color` - Color Only `bw` - Black & white `FGcls_RED` - Red `FGcls_ORANGE` - Orange `FGcls_YELLOW` - Yellow `FGcls_GREEN` - Green `FGcls_TEAL` - Teal `FGcls_BLUE` - Blue `FGcls_PURPLE` - Purple `FGcls_PINK` - Pink `FGcls_BROWN` - Brown `FGcls_BLACK` - Black `FGcls_GRAY` - Gray `FGcls_WHITE` - White",
+      "description": "Parameter is used for filtering images by color. Available options: `color` - Color Only `bw` - Black & white `FGcls_RED` - Red `FGcls_ORANGE` - Orange `FGcls_YELLOW` - Yellow `FGcls_GREEN` - Green `FGcls_TEAL` - Teal `FGcls_BLUE` - Blue `FGcls_PURPLE` - Purple `FGcls_PINK` - Pink `FGcls_BROWN` - Brown `FGcls_BLACK` - Black `FGcls_GRAY` - Gray `FGcls_WHITE` - White",
       "group": "advanced_bing_images_parameters"
     },
     "photo": {
@@ -157,7 +157,7 @@
         "wide",
         "tall"
       ],
-      "description": "Parameter is used for filtering images by layout. It can be set to: `square` - Square `wide` - Wide `tall` - Tall",
+      "description": "Parameter is used for filtering images by layout. Available options: `square` - Square `wide` - Wide `tall` - Tall",
       "group": "advanced_bing_images_parameters"
     },
     "face": {
@@ -166,7 +166,7 @@
         "face",
         "portrait"
       ],
-      "description": "Parameter is used for filtering images by people. It can be set to: `face` - Faces Only `portrait` - Head & Shoulders",
+      "description": "Parameter is used for filtering images by people. Available options: `face` - Faces Only `portrait` - Head & Shoulders",
       "group": "advanced_bing_images_parameters"
     },
     "age": {
@@ -177,7 +177,7 @@
         "lt43200",
         "lt525600"
       ],
-      "description": "Parameter is used for filtering images by date. It can be set to: `lt1440` - Past 24 hours `lt10080` - Past week `lt43200` - Past month `lt525600` - Past year",
+      "description": "Parameter is used for filtering images by date. Available options: `lt1440` - Past 24 hours `lt10080` - Past week `lt43200` - Past month `lt525600` - Past year",
       "group": "advanced_bing_images_parameters"
     },
     "license": {
@@ -190,7 +190,7 @@
         "L2_L3_L5_L6",
         "L2_L3"
       ],
-      "description": "Parameter is used for filtering images by license. It can be set to: `Type-Any` - All Creative Commons `L1` - Public Domain `L2_L3_L4_L5_L6_L7` - Free to share and use `L2_L3_L4` - Free to share and use commercially `L2_L3_L5_L6` - Free to modify, share and use `L2_L3` - Free to modify, share, and use commercially",
+      "description": "Parameter is used for filtering images by license. Available options: `Type-Any` - All Creative Commons `L1` - Public Domain `L2_L3_L4_L5_L6_L7` - Free to share and use `L2_L3_L4` - Free to share and use commercially `L2_L3_L5_L6` - Free to modify, share and use `L2_L3` - Free to modify, share, and use commercially",
       "group": "advanced_bing_images_parameters"
     },
     "safeSearch": {
@@ -200,7 +200,7 @@
         "moderate",
         "off"
       ],
-      "description": "Parameter defines the level of filtering for adult content. It can be set to: `strict` - Strict `moderate` - Moderate (Default) `off` - Off",
+      "description": "Parameter defines the level of filtering for adult content. Available options: `strict` - Strict `moderate` - Moderate (default) `off` - Off",
       "group": "advanced_bing_images_parameters"
     }
   },
@@ -226,11 +226,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

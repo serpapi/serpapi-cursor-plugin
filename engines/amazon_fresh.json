@@ -25,19 +25,16 @@
     "language": {
       "type": "select",
       "options": [
-        "amazon.it|it_IT",
-        "amazon.it|en_GB",
-        "amazon.co.jp|ja_JP",
-        "amazon.co.jp|en_US",
-        "amazon.co.jp|zh_CN",
-        "amazon.es|es_ES",
-        "amazon.es|pt_PT",
-        "amazon.es|en_GB",
-        "amazon.co.uk|en_GB",
-        "amazon.com|en_US",
-        "amazon.com|es_US"
+        "zh_CN",
+        "en_GB",
+        "en_US",
+        "it_IT",
+        "ja_JP",
+        "pt_PT",
+        "es_ES",
+        "es_US"
       ],
-      "description": "Parameter defines the language to use for the Amazon Fresh search. It's a locale name represented as \\_. (e.g., on amazon.com `en_US` for English, `es_US` for Spanish, or on amazon.co.jp `ja_JP` for Japanese). Head to Amazon languages for a full list of supported Amazon languages.",
+      "description": "Parameter defines the language to use for the Amazon Fresh search. It's a locale name represented as `_`. (e.g., on amazon.com `en_US` for English, `es_US` for Spanish, or on amazon.co.jp `ja_JP` for Japanese). Which languages are available depends on amazon\\_domain. Head to Amazon languages for a full list of supported Amazon languages.",
       "group": "localization"
     },
     "s": {
@@ -50,7 +47,7 @@
         "date-desc-rank",
         "exact-aware-popularity-rank"
       ],
-      "description": "Parameter is used for sorting results. It defaults to `relevanceblender` (Featured). Available options: `relevanceblender` - Featured `price-asc-rank` - Price: Low to High `price-desc-rank` - Price: High to Low `review-rank` - Avg. Customer Review `date-desc-rank` - Newest Arrivals `exact-aware-popularity-rank` - Best Sellers",
+      "description": "Parameter is used for sorting results. It defaults to `relevanceblender` (Featured). Available options: `relevanceblender` - Featured (default) `price-asc-rank` - Price: Low to High `price-desc-rank` - Price: High to Low `review-rank` - Avg. Customer Review `date-desc-rank` - Newest Arrivals `exact-aware-popularity-rank` - Best Sellers",
       "group": "advanced_amazon_parameters"
     },
     "node": {
@@ -94,11 +91,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

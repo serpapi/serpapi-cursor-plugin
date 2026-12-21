@@ -3,7 +3,7 @@
   "params": {
     "q": {
       "required": true,
-      "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Brave News search (e.g., `bitcoin`, or `site:` and other search operators). Unsupported search operators: `intitle:`, `allintitle:` `intext:`, `allintext:` `inurl:`, `allinurl:` `inanchor:`, `allinanchor:` Use `inpage:` to search in the titles and the bodies of pages, or `inbody:` to search in their bodies.",
+      "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Brave News search (e.g., `bitcoin`, or `site:` and other search operators). The `intitle:`, `intext:`, `inurl:`, and `inanchor:` operators (and `allintitle:` and the like) aren't supported: use `inpage:` to search in the titles and the bodies of pages, or `inbody:` to search in their bodies.",
       "group": "search_query"
     },
     "country": {
@@ -109,7 +109,7 @@
         "moderate",
         "strict"
       ],
-      "description": "Parameter defines the level of filtering for adult content. It defaults to `moderate`, like on Brave. Available options: `off` - Off `moderate` - Moderate `strict` - Strict",
+      "description": "Parameter defines the level of filtering for adult content. It defaults to `moderate`, like on Brave. Available options: `off` - Off `moderate` - Moderate (default) `strict` - Strict",
       "group": "advanced_filters"
     },
     "tf": {
@@ -139,11 +139,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

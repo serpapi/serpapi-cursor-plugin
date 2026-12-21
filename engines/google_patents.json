@@ -21,7 +21,7 @@
         "new",
         "old"
       ],
-      "description": "Parameter defines the sorting method. By default, the results are sorted by Relevance. List of supported values are: `new` - Newest `old` - Oldest Patent results are sorted by `filing_date` while scholar results are sorted by `publication_date` for `new` and `old` values.",
+      "description": "Parameter defines the sorting method. By default, the results are sorted by Relevance. Available options: `new` - Newest `old` - Oldest Patent results are sorted by `filing_date` while scholar results are sorted by `publication_date` for `new` and `old` values.",
       "group": "advanced_google_patents_parameters"
     },
     "clustered": {
@@ -29,7 +29,7 @@
       "options": [
         "true"
       ],
-      "description": "Parameter defines how the results should be grouped. List of supported values are: `true` - Classification",
+      "description": "Parameter defines how the results should be grouped. Available options: `true` - Classification",
       "group": "advanced_google_patents_parameters"
     },
     "dups": {
@@ -37,7 +37,7 @@
       "options": [
         "language"
       ],
-      "description": "Parameter defines the method of deduplication. Either Family (default) or Publication. List of supported values are: `language` - Publication",
+      "description": "Parameter defines the method of deduplication. Either Family (default) or Publication. Available options: `language` - Publication",
       "group": "advanced_google_patents_parameters"
     },
     "patents": {
@@ -80,7 +80,7 @@
         "GRANT",
         "APPLICATION"
       ],
-      "description": "Parameter filters patent results by status. List of supported values are: `GRANT` - Grant `APPLICATION` - Application",
+      "description": "Parameter filters patent results by status. Available options: `GRANT` - Grant `APPLICATION` - Application",
       "group": "advanced_filters"
     },
     "type": {
@@ -89,7 +89,7 @@
         "PATENT",
         "DESIGN"
       ],
-      "description": "Parameter filters patent results by type. List of supported values are: `PATENT` - Patent `DESIGN` - Design",
+      "description": "Parameter filters patent results by type. Available options: `PATENT` - Patent `DESIGN` - Design",
       "group": "advanced_filters"
     },
     "litigation": {
@@ -98,7 +98,7 @@
         "YES",
         "NO"
       ],
-      "description": "Parameter filters patent results by litigation status. List of supported values are: `YES` - Has Related Litigation `NO` - No Known Litigation",
+      "description": "Parameter filters patent results by litigation status. Available options: `YES` - Has Related Litigation `NO` - No Known Litigation",
       "group": "advanced_filters"
     }
   },
@@ -114,11 +114,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

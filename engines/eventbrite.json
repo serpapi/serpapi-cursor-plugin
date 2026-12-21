@@ -30,11 +30,11 @@
       "group": "dates"
     },
     "start_date": {
-      "description": "Parameter defines the first day of the date range to search for events in. The format is **YYYY-MM-DD** (e.g., `2027-01-14`). It can't be in the past. It must be used together with end\\_date, and can't be used with date.",
+      "description": "Parameter defines the first day of the date range to search for events in. The format is **YYYY-MM-DD** (e.g., `2027-01-21`). It can't be in the past. It must be used together with end\\_date, and can't be used with date.",
       "group": "dates"
     },
     "end_date": {
-      "description": "Parameter defines the last day of the date range to search for events in. The format is **YYYY-MM-DD** (e.g., `2027-01-16`). It can't be earlier than start\\_date, and can be the same day to search for the events of a single day. It must be used together with start\\_date, and can't be used with date.",
+      "description": "Parameter defines the last day of the date range to search for events in. The format is **YYYY-MM-DD** (e.g., `2027-01-23`). It can't be earlier than start\\_date, and can be the same day to search for the events of a single day. It must be used together with start\\_date, and can't be used with date.",
       "group": "dates"
     },
     "category": {
@@ -127,11 +127,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

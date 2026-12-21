@@ -999,22 +999,22 @@
       "options": [
         [
           "1",
-          "Round trip (default) - 1"
+          "Round trip"
         ],
         [
           "2",
-          "One way - 2"
+          "One way"
         ]
       ],
       "description": "Parameter defines the type of the flights. Available options: `1` - Round trip (default) `2` - One way When this parameter is set to `3`, use multi\\_city\\_json to set the flight information.",
       "group": "advanced_google_travel_explore_parameters"
     },
     "outbound_date": {
-      "description": "Parameter defines the outbound date. The format is YYYY-MM-DD. e.g. `2026-12-15`",
+      "description": "Parameter defines the outbound date. The format is YYYY-MM-DD. e.g. `2026-12-22`",
       "group": "advanced_google_travel_explore_parameters"
     },
     "return_date": {
-      "description": "Parameter defines the return date. The format is YYYY-MM-DD. e.g. `2026-12-21` Parameter is required if type parameter is set to: `1` (Round trip)",
+      "description": "Parameter defines the return date. The format is YYYY-MM-DD. e.g. `2026-12-28` Parameter is required if type parameter is set to: `1` (Round trip)",
       "group": "advanced_google_travel_explore_parameters"
     },
     "month": {
@@ -1026,15 +1026,15 @@
       "options": [
         [
           1,
-          "Weekend - 1"
+          "Weekend"
         ],
         [
           2,
-          "1 week (default) - 2"
+          "1 week"
         ],
         [
           3,
-          "2 weeks - 3"
+          "2 weeks"
         ]
       ],
       "description": "Parameter defines the duration of the trip with flexible travel dates. Available options: `1` - Weekend `2` - 1 week (default) `3` - 2 weeks",
@@ -1045,19 +1045,19 @@
       "options": [
         [
           1,
-          "Economy (default) - 1"
+          "Economy"
         ],
         [
           2,
-          "Premium economy - 2"
+          "Premium economy"
         ],
         [
           3,
-          "Business - 3"
+          "Business"
         ],
         [
           4,
-          "First - 4"
+          "First"
         ]
       ],
       "description": "Parameter defines the travel class. Available options: `1` - Economy (default) `2` - Premium economy `3` - Business `4` - First",
@@ -1088,19 +1088,19 @@
       "options": [
         [
           0,
-          "Any number of stops (default) - 0"
+          "Any number of stops"
         ],
         [
           1,
-          "Nonstop only - 1"
+          "Nonstop only"
         ],
         [
           2,
-          "1 stop or fewer - 2"
+          "1 stop or fewer"
         ],
         [
           3,
-          "2 stops or fewer - 3"
+          "2 stops or fewer"
         ]
       ],
       "description": "Parameter defines the number of stops during the flight. Available options: `0` - Any number of stops (default) `1` - Nonstop only `2` - 1 stop or fewer `3` - 2 stops or fewer",
@@ -1111,11 +1111,11 @@
       "options": [
         [
           "0",
-          "All (default) - 0"
+          "All"
         ],
         [
           "1",
-          "Flight only - 1"
+          "Flight only"
         ]
       ],
       "description": "Parameter defines the travel mode. Available options: `0` - All (default) `1` - Flight only travel\\_mode and interest parameters can't be used together.",
@@ -1126,7 +1126,7 @@
       "options": [
         [
           "0",
-          "Popular (default)"
+          "Popular"
         ],
         "/g/11bc58l13w",
         "/m/0b3yr",
@@ -1173,11 +1173,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

@@ -30,7 +30,7 @@
           "5-star"
         ]
       ],
-      "description": "Parameter is used for filtering reviews by rating. It can be set to: `1`: 1-star, `2`: 2-star, `3`: 3-star, `4`: 4-star, `5`: 5-star.",
+      "description": "Parameter is used for filtering reviews by rating. Available options: `1` - 1-star `2` - 2-star `3` - 3-star `4` - 4-star `5` - 5-star",
       "group": "advanced_walmart_parameters"
     },
     "sort": {
@@ -43,7 +43,7 @@
         "rating-desc",
         "rating-asc"
       ],
-      "description": "Parameter is used for sorting reviews. It can be set to: `relevancy`, `helpful`, `submission-desc`, `submission-asc`, `rating-desc`, `rating-asc`",
+      "description": "Parameter is used for sorting reviews. Available options: `relevancy` - Most relevant (default) `helpful` - Most helpful `submission-desc` - Newest to oldest `submission-asc` - Oldest to newest `rating-desc` - High to low rating `rating-asc` - Low to high rating",
       "group": "advanced_walmart_parameters"
     },
     "page": {
@@ -64,11 +64,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

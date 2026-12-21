@@ -27,7 +27,7 @@
     },
     "radius": {
       "type": "number",
-      "description": "Parameter defines the distance (in meters) within which to bias the search results. Results inside of this region will be ranked higher than results outside of it. However, prominent results from outside of the search radius may still be included. Value range per device: - Desktop: `1..199` - Tablet: `1..1000` - Mobile: `1..1000` Parameter can be used alongside location or lat/lon parameters. When parameter is paired with location, its center point coordinates are used for the search.",
+      "description": "Parameter defines the distance (in meters) within which to bias the search results. Results inside of this region will be ranked higher than results outside of it. However, prominent results from outside of the search radius may still be included. It ranges from `1` to `199` when device is `desktop`, and from `1` to `1000` when it's `tablet` or `mobile`. Parameter can be used alongside location or lat/lon parameters. When parameter is paired with location, its center point coordinates are used for the search.",
       "group": "geographic_location"
     },
     "ludocid": {
@@ -43,7 +43,7 @@
       "group": "advanced_google_parameters"
     },
     "si": {
-      "description": "Parameter defines the cached search parameters of the Google Search you want to scrape. Searches with si parameter will return results for the originally encrypted search parameters. For some searches, si may override all other parameters except startsi can be used to scrape Google Knowledge Graph Tabs.",
+      "description": "Parameter defines the cached search parameters of the Google Search you want to scrape. Searches with si parameter will return results for the originally encrypted search parameters. For some searches, si may override all other parameters except start parameter. si can be used to scrape Google Knowledge Graph Tabs.",
       "group": "advanced_google_parameters"
     },
     "ibp": {
@@ -60,7 +60,7 @@
         "light",
         "dark"
       ],
-      "description": "Parameter forces the selected color scheme to be used on the results page. If the parameter is not set, a random color scheme will be returned. Options: `light` - Light `dark` - Dark",
+      "description": "Parameter forces the selected color scheme to be used on the results page. If the parameter is not set, a random color scheme will be returned. Available options: `light` - Light `dark` - Dark",
       "group": "advanced_google_parameters"
     },
     "google_domain": {
@@ -1295,11 +1295,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

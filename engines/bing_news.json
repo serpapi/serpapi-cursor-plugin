@@ -47,7 +47,7 @@
         "en-us",
         "es-us"
       ],
-      "description": "The market where the results come from (e.g. `en-US`). Typically, mkt is the country where the user is making the request from. However, it could be a different country if the user is not located in a country where Bing delivers results. The market must be in the form -. For example, en-US. The string is case insensitive. For a list of possible market values, see Market Codes. NOTE: If known, you are encouraged to always specify the market. Specifying the market helps Bing route the request and return an appropriate and optimal response. If you specify a market that is not listed in Market Codes, Bing uses a best fit market code based on an internal mapping that is subject to change. This parameter and the cc query parameter are mutually exclusive—do not specify both.",
+      "description": "The market where the results come from (e.g. `en-US`). Typically, mkt is the country where the user is making the request from. However, it could be a different country if the user is not located in a country where Bing delivers results. The market must be in the form `-`. For example, en-US. The string is case insensitive. For a list of possible market values, see Market Codes. If known, you are encouraged to always specify the market. Specifying the market helps Bing route the request and return an appropriate and optimal response. If you specify a market that is not listed in Market Codes, Bing uses a best fit market code based on an internal mapping that is subject to change. This parameter and the cc query parameter are mutually exclusive—do not specify both.",
       "group": "geographic_location"
     },
     "cc": {
@@ -111,7 +111,7 @@
         "interval=\"9\"",
         "sortbydate=\"1\""
       ],
-      "description": "Parameter defines results sorted by date. If the parameter is not set, it will default to the \"Best match\" sorting, otherwise, if set to: e.g. `interval=\"4\"`, it will show results from the past hour. Other options are: `interval=\"7\"`: Past 24 hours, `interval=\"8\"`: Past 7 days, `interval=\"9\"`: Past 30 days, `sortbydate=\"1\"`: Most Recent",
+      "description": "Parameter defines results sorted by date. If the parameter is not set, it will default to the \"Best match\" sorting. Available options: `interval=\"4\"` - Past hour `interval=\"7\"` - Past 24 hours `interval=\"8\"` - Past 7 days `interval=\"9\"` - Past 30 days `sortbydate=\"1\"` - Most Recent",
       "group": "advanced_bing_news_parameters"
     },
     "safeSearch": {
@@ -147,11 +147,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

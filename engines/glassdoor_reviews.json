@@ -21,7 +21,7 @@
         "it",
         "nl"
       ],
-      "description": "Parameter defines the language of the reviews. It defaults to `en` (English). Glassdoor's search of q only covers English reviews, so the language doesn't apply to searches with q. Available options: `en` - English `fr` - French `de` - German `es` - Spanish `pt` - Portuguese `it` - Italian `nl` - Dutch",
+      "description": "Parameter defines the language of the reviews. It defaults to `en` (English). Available options: `en` - English (default) `fr` - French `de` - German `es` - Spanish `pt` - Portuguese `it` - Italian `nl` - Dutch Glassdoor's search of q only covers English reviews, so the language doesn't apply to searches with q.",
       "group": "localization"
     },
     "q": {
@@ -37,7 +37,7 @@
         "highest_rating",
         "lowest_rating"
       ],
-      "description": "Parameter defines the sorting order of the reviews. It defaults to `most_relevant`. Available options: `most_relevant` - Most relevant `newest` - Newest `oldest` - Oldest `highest_rating` - Highest rating `lowest_rating` - Lowest rating",
+      "description": "Parameter defines the sorting order of the reviews. It defaults to `most_relevant`. Available options: `most_relevant` - Most relevant (default) `newest` - Newest `oldest` - Oldest `highest_rating` - Highest rating `lowest_rating` - Lowest rating",
       "group": "advanced_filters"
     },
     "rating": {
@@ -103,11 +103,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

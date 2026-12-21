@@ -115,7 +115,7 @@
         "retail",
         "alcohol"
       ],
-      "description": "Parameter defines the type of stores to search. By default, Uber Eats searches all types of stores, and for some product searches (e.g., `dog food`), it returns the stores of `grocery`. `grocery` covers grocery, convenience, pet, and flower stores, `retail` covers stores like Ace Hardware or Staples, and `alcohol` covers the stores selling alcohol. It can't be used with pickup, as Uber Eats shows all types of stores for pickup. Available options: `all` - All `restaurant` - Restaurant `grocery` - Grocery `retail` - Retail `alcohol` - Alcohol",
+      "description": "Parameter defines the type of stores to search. By default, Uber Eats searches all types of stores, and for some product searches (e.g., `dog food`), it returns the stores of `grocery`. `grocery` covers grocery, convenience, pet, and flower stores, `retail` covers stores like Ace Hardware or Staples, and `alcohol` covers the stores selling alcohol. It can't be used with pickup, as Uber Eats shows all types of stores for pickup. Available options: `all` - All (default) `restaurant` - Restaurant `grocery` - Grocery `retail` - Retail `alcohol` - Alcohol",
       "group": "advanced_filters"
     },
     "sort_by": {
@@ -126,7 +126,7 @@
         "delivery_time",
         "distance"
       ],
-      "description": "Parameter defines the order of the stores, like the Sort filter of Uber Eats. Uber Eats sorts the stores of each page separately, and puts the stores that take orders first. `delivery_time` can't be used with pickup, and `distance` can only be used with it. With pickup, Uber Eats returns the same order for `rating` as for `distance`. `rating` can't be used with store\\_type `grocery` or `alcohol`, as Uber Eats doesn't sort these stores by rating. Defaults to `recommended`. Available options: `recommended` - Recommended `rating` - Rating `delivery_time` - Earliest arrival `distance` - Distance",
+      "description": "Parameter defines the order of the stores, like the Sort filter of Uber Eats. Uber Eats sorts the stores of each page separately, and puts the stores that take orders first. `delivery_time` can't be used with pickup, and `distance` can only be used with it. With pickup, Uber Eats returns the same order for `rating` as for `distance`. `rating` can't be used with store\\_type `grocery` or `alcohol`, as Uber Eats doesn't sort these stores by rating. Defaults to `recommended`. Available options: `recommended` - Recommended (default) `rating` - Rating `delivery_time` - Earliest arrival `distance` - Distance",
       "group": "advanced_filters"
     },
     "min_rating": {
@@ -222,11 +222,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

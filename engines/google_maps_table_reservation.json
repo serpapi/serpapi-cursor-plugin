@@ -3,7 +3,7 @@
   "params": {
     "reservation_token": {
       "required": true,
-      "description": "Parameter defines the reservation token of the place. It can be found in the `serpapi_google_maps_table_reservation_link` of Google Maps API and Google Maps Place Results API results, or in the Google Maps \"Reserve a table\" URL. For example, the reservation token for the URL `https://www.google.com/maps/reserve/v/dine/c/P4ZcZa8maDw` is `P4ZcZa8maDw`.",
+      "description": "Parameter defines the reservation token of the place. It's returned as `reservation_token`, along with a ready-to-use `serpapi_google_maps_table_reservation_link`, for places with a \"Reserve a table\" button in the local results and place results of Google Maps API, the local results of Google Local API, and the local results and knowledge graph of Google Search API. It can also be found in the Google Maps \"Reserve a table\" URL. For example, the reservation token for the URL `https://www.google.com/maps/reserve/v/dine/c/P4ZcZa8maDw` is `P4ZcZa8maDw`.",
       "group": "search_query"
     },
     "hl": {
@@ -663,7 +663,7 @@
       "group": "advanced_parameters"
     },
     "date": {
-      "description": "Parameter defines the date of the reservation in the place's time zone. The format is **YYYY-MM-DD**. e.g. `2026-12-21`. It can't be more than 1 year from now. Defaults to the date suggested by Google Maps. The date used is returned in `search_information`.",
+      "description": "Parameter defines the date of the reservation in the place's time zone. The format is **YYYY-MM-DD**. e.g. `2026-12-28`. It can't be more than 1 year from now. Defaults to the date suggested by Google Maps. The date used is returned in `search_information`.",
       "group": "advanced_parameters"
     },
     "time": {
@@ -683,11 +683,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

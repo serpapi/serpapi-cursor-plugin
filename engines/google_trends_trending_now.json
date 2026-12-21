@@ -2079,7 +2079,6 @@
         "ZM",
         "ZW"
       ],
-      "required": true,
       "description": "Parameter defines the location from where you want the search to originate. It defaults to `US` (activated when the value of geo parameter is not set or empty). Head to the Google Trends Trending Now Locations for a full list of supported locations.",
       "group": "search_query"
     },
@@ -2094,79 +2093,79 @@
       "options": [
         [
           "1",
-          "Autos and Vehicles - 1"
+          "Autos and Vehicles"
         ],
         [
           "2",
-          "Beauty and Fashion - 2"
+          "Beauty and Fashion"
         ],
         [
           "3",
-          "Business and Finance - 3"
+          "Business and Finance"
         ],
         [
           "20",
-          "Climate - 20"
+          "Climate"
         ],
         [
           "4",
-          "Entertainment - 4"
+          "Entertainment"
         ],
         [
           "5",
-          "Food and Drink - 5"
+          "Food and Drink"
         ],
         [
           "6",
-          "Games - 6"
+          "Games"
         ],
         [
           "7",
-          "Health - 7"
+          "Health"
         ],
         [
           "8",
-          "Hobbies and Leisure - 8"
+          "Hobbies and Leisure"
         ],
         [
           "9",
-          "Jobs and Education - 9"
+          "Jobs and Education"
         ],
         [
           "10",
-          "Law and Government - 10"
+          "Law and Government"
         ],
         [
           "11",
-          "Other - 11"
+          "Other"
         ],
         [
           "13",
-          "Pets and Animals - 13"
+          "Pets and Animals"
         ],
         [
           "14",
-          "Politics - 14"
+          "Politics"
         ],
         [
           "15",
-          "Science - 15"
+          "Science"
         ],
         [
           "16",
-          "Shopping - 16"
+          "Shopping"
         ],
         [
           "17",
-          "Sports - 17"
+          "Sports"
         ],
         [
           "18",
-          "Technology - 18"
+          "Technology"
         ],
         [
           "19",
-          "Travel and Transportation - 19"
+          "Travel and Transportation"
         ]
       ],
       "description": "Parameter allows results to be filtered by a specific category. E.g. category\\_id:`18` will return only results from the \"Technology\" category. Head to the Google Trends Trending Now Categories for the full list of supported categories.",
@@ -2874,11 +2873,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

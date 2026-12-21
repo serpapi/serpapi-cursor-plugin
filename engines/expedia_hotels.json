@@ -56,11 +56,11 @@
       "group": "localization"
     },
     "check_in_date": {
-      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-14`). It must be used together with check\\_out\\_date. When dates aren't set, Expedia returns prices for a 1-night stay two weeks ahead. These dates are available in `check_in_date` and `check_out_date` of each result.",
+      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-21`). It must be used together with check\\_out\\_date. When dates aren't set, Expedia returns prices for a 1-night stay two weeks ahead. These dates are available in `check_in_date` and `check_out_date` of each result.",
       "group": "dates_and_guests"
     },
     "check_out_date": {
-      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-16`). It must be used together with check\\_in\\_date, and be later than it.",
+      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-23`). It must be used together with check\\_in\\_date, and be later than it.",
       "group": "dates_and_guests"
     },
     "adults": {
@@ -82,7 +82,7 @@
         "guest_rating",
         "property_class"
       ],
-      "description": "Parameter defines the sorting of the results. It defaults to `recommended`. Available options: `recommended` - Recommended `price_low_to_high` - Price: low to high `price_high_to_low` - Price: high to low `distance` - Distance from downtown `guest_rating` - Guest rating + our picks `property_class` - Property class",
+      "description": "Parameter defines the sorting of the results. It defaults to `recommended`. Available options: `recommended` - Recommended (default) `price_low_to_high` - Price: low to high `price_high_to_low` - Price: high to low `distance` - Distance from downtown `guest_rating` - Guest rating + our picks `property_class` - Property class",
       "group": "advanced_filters"
     },
     "min_price": {
@@ -175,11 +175,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

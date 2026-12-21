@@ -462,11 +462,11 @@
     },
     "outbound_date": {
       "required": true,
-      "description": "Parameter defines the outbound date, up to 1 year ahead. The format is **YYYY-MM-DD** (e.g., `2027-01-14`).",
+      "description": "Parameter defines the outbound date, up to 1 year ahead. The format is **YYYY-MM-DD** (e.g., `2027-01-21`).",
       "group": "dates_and_passengers"
     },
     "return_date": {
-      "description": "Parameter defines the return date of a round trip, up to 1 year ahead. The format is **YYYY-MM-DD** (e.g., `2027-01-21`). Without it, the search is for one-way flights.",
+      "description": "Parameter defines the return date of a round trip, up to 1 year ahead. The format is **YYYY-MM-DD** (e.g., `2027-01-28`). Without it, the search is for one-way flights.",
       "group": "dates_and_passengers"
     },
     "adults": {
@@ -508,7 +508,7 @@
         "cheapest",
         "fastest"
       ],
-      "description": "Parameter defines the sorting of the itineraries, like the tabs of Skyscanner's results. It defaults to `best`, Skyscanner's own ranking of price, duration, and stops. Available options: `best` - Best `cheapest` - Cheapest `fastest` - Fastest",
+      "description": "Parameter defines the sorting of the itineraries, like the tabs of Skyscanner's results. It defaults to `best`, Skyscanner's own ranking of price, duration, and stops. Available options: `best` - Best (default) `cheapest` - Cheapest `fastest` - Fastest",
       "group": "advanced_parameters"
     }
   },
@@ -524,11 +524,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

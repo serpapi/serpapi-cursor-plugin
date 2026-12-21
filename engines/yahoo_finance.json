@@ -36,7 +36,7 @@
         "5Y",
         "MAX"
       ],
-      "description": "Parameter is used for setting the time range of the graph. It can be set to: `1D` - 1 Day `5D` - 5 Days `1M` - 1 Month `6M` - 6 Months `YTD` - Year to Date `1Y` - 1 Year `5Y` - 5 Years `MAX` - Maximum As Yahoo! Finance has no price for a time without trades, the graph has no point for it. Before and after the regular session, a stock can go several minutes without a trade.",
+      "description": "Parameter is used for setting the time range of the graph. Available options: `1D` - 1 Day `5D` - 5 Days `1M` - 1 Month `6M` - 6 Months `YTD` - Year to Date `1Y` - 1 Year `5Y` - 5 Years `MAX` - Maximum As Yahoo! Finance has no price for a time without trades, the graph has no point for it. Before and after the regular session, a stock can go several minutes without a trade.",
       "group": "advanced_yahoo_finance_parameters"
     }
   },
@@ -52,11 +52,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

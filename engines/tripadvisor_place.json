@@ -3,7 +3,7 @@
   "params": {
     "place_id": {
       "required": true,
-      "description": "Parameter defines the Tripadvisor place ID. To extract the ID of a place, you can use our Tripadvisor Search API. NOTE: Tripadvisor has discontinued support for Vacation Rentals. As a result, requesting details for a Vacation Rental `place_id` may return incomplete data or no data at all. NOTE: Cruise ships aren't returned by the Tripadvisor Search API. You can find a ship's `place_id` in the URL of its page. For example, in `https://www.tripadvisor.com/Cruise_Review-d15691866-Reviews-Royal_Caribbean_Symphony_of_the_Seas`, the `place_id` is `15691866`.",
+      "description": "Parameter defines the Tripadvisor place ID. To extract the ID of a place, you can use our Tripadvisor Search API. Tripadvisor has discontinued support for Vacation Rentals. As a result, requesting details for a Vacation Rental `place_id` may return incomplete data or no data at all. Cruise ships aren't returned by the Tripadvisor Search API. You can find a ship's `place_id` in the URL of its page. For example, in `https://www.tripadvisor.com/Cruise_Review-d15691866-Reviews-Royal_Caribbean_Symphony_of_the_Seas`, the `place_id` is `15691866`.",
       "group": "search_query"
     },
     "tripadvisor_domain": {
@@ -59,7 +59,7 @@
         "www.tripadvisor.com.ve",
         "www.tripadvisor.com.vn"
       ],
-      "description": "Parameter defines the Tripadvisor domain to use. It defaults to `tripadvisor.com`. Head to the Tripadvisor domains page for a full list of supported Tripadvisor domains.",
+      "description": "Parameter defines the Tripadvisor domain to use. It defaults to `www.tripadvisor.com`. Head to the Tripadvisor domains page for a full list of supported Tripadvisor domains.",
       "group": "localization"
     }
   },
@@ -75,11 +75,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

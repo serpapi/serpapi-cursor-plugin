@@ -24,7 +24,7 @@
         "top_rated",
         "best_match"
       ],
-      "description": "Parameter defines results sorted by different options in Home Depot US. It can be set to: `top_sellers`: Top Sellers, `price_low_to_high`: Price Low to High, `price_high_to_low`: Price High to Low, `top_rated`: Top Rated, `best_match`: Best Match",
+      "description": "Parameter defines results sorted by different options in Home Depot US. Available options: `top_sellers` - Top Sellers `price_low_to_high` - Price Low to High `price_high_to_low` - Price High to Low `top_rated` - Top Rated `best_match` - Best Match",
       "group": "advanced_home_depot_parameters"
     },
     "hd_filter_tokens": {
@@ -51,7 +51,7 @@
         "reviewAvgRating",
         "relevance"
       ],
-      "description": "Parameter defines results sorted by different options in Home Depot Canada. It can be set to: `price-asc`: Price Low to High, `price-desc`: Price High to Low, `reviewAvgRating`: Top Rated, `relevance`: Recommended (Default)",
+      "description": "Parameter defines results sorted by different options in Home Depot Canada. Available options: `price-asc` - Price Low to High `price-desc` - Price High to Low `reviewAvgRating` - Top Rated `relevance` - Recommended (default)",
       "group": "advanced_home_depot_parameters"
     },
     "filter": {
@@ -103,11 +103,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

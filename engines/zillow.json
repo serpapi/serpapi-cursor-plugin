@@ -16,7 +16,7 @@
         "rent",
         "sold"
       ],
-      "description": "Parameter defines the type of properties to show. It defaults to `sale`. It also determines which filters are applicable. Available options: `sale` - For sale `rent` - For rent `sold` - Sold",
+      "description": "Parameter defines the type of properties to show. It defaults to `sale`. It also determines which filters are applicable. Available options: `sale` - For sale (default) `rent` - For rent `sold` - Sold",
       "group": "advanced_filters"
     },
     "price": {
@@ -60,7 +60,7 @@
         "exclude",
         "only"
       ],
-      "description": "Parameter defines how to handle 55+ communities. It defaults to `include`. Available options: `include` - Include 55+ communities `exclude` - Exclude 55+ communities `only` - Only show 55+ communities",
+      "description": "Parameter defines how to handle 55+ communities. It defaults to `include`. Available options: `include` - Include 55+ communities (default) `exclude` - Exclude 55+ communities `only` - Only show 55+ communities",
       "group": "advanced_filters"
     },
     "amenities": {
@@ -121,7 +121,7 @@
         "entire_place",
         "room"
       ],
-      "description": "Parameter defines the type of rental space to show. It only applies when `status_type` is `rent`. It defaults to `entire_place`. Available options: `any` - Any `entire_place` - Entire place `room` - Room for rent",
+      "description": "Parameter defines the type of rental space to show. It only applies when `status_type` is `rent`. It defaults to `entire_place`. Available options: `any` - Any `entire_place` - Entire place (default) `room` - Room for rent",
       "group": "rent_filters"
     },
     "move_in_date": {
@@ -162,7 +162,7 @@
         "lot",
         "priorityscore"
       ],
-      "description": "Parameter defines the sorting order of the results. It defaults to `globalrelevanceex` (Homes for You). Available options: `globalrelevanceex` - Homes for You `featured` - Verified Source `priced` - Price (high to low) `pricea` - Price (low to high) `paymentd` - Payment (high to low) `paymenta` - Payment (low to high) `days` - Newest `beds` - Bedrooms `baths` - Bathrooms `size` - Square Feet `lot` - Lot Size `priorityscore` - Recommended `featured` (Verified Source) and `priorityscore` (Recommended) are only available when `status_type` is `rent`. When `status_type` is `rent`, use `paymenta` or `paymentd` instead of `pricea` or `priced`.",
+      "description": "Parameter defines the sorting order of the results. It defaults to `globalrelevanceex` (Homes for You). Available options: `globalrelevanceex` - Homes for You (default) `featured` - Verified Source `priced` - Price (high to low) `pricea` - Price (low to high) `paymentd` - Payment (high to low) `paymenta` - Payment (low to high) `days` - Newest `beds` - Bedrooms `baths` - Bathrooms `size` - Square Feet `lot` - Lot Size `priorityscore` - Recommended `featured` (Verified Source) and `priorityscore` (Recommended) are only available when `status_type` is `rent`. When `status_type` is `rent`, use `paymenta` or `paymentd` instead of `pricea` or `priced`.",
       "group": "sorting"
     },
     "page": {
@@ -183,11 +183,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

@@ -1,0 +1,131 @@
+{
+  "engine": "linkedin_jobs",
+  "params": {
+    "q": {
+      "description": "Parameter defines the job search query, like LinkedIn's search box (e.g., `Software Engineer`, `Barista`, or a company name). Leave it empty to get all the jobs of the location.",
+      "group": "search_query"
+    },
+    "location": {
+      "type": "location",
+      "description": "Parameter defines the location of the jobs. It's the name of one of the LinkedIn Jobs locations (e.g., `Madrid, Community of Madrid, Spain`, `California, United States`, `San Francisco Bay Area`, `European Union`, or `Remote`), searched by its LinkedIn geoId. Like in LinkedIn's location box, a name alone finds LinkedIn's first suggestion for it (e.g., `Amsterdam` for Amsterdam, Netherlands), and adding a region or a country picks another one (e.g., `Amsterdam, New York`). Other names are sent as they are, for LinkedIn to guess the location (e.g., `NYC` for Manhattan). LinkedIn often misses names in other languages (e.g., `España` searches the United States): use the names of the list for them. The response shows the matched location in `search_parameters.location_used`, and the location LinkedIn searched in `search_information.location`. Without location, LinkedIn searches jobs in the United States.",
+      "group": "geographic_location"
+    },
+    "geo_id": {
+      "description": "Parameter defines the location of the jobs by its LinkedIn geoId, from the LinkedIn Jobs locations (e.g., `103374081` for the city of Madrid). Use it for locations that share a name with another one, like the county (`100994331`) and the city (`103374081`) named `Madrid, Community of Madrid, Spain`: location finds LinkedIn's first suggestion for the name. Some locations aren't in the list, like the city of London (`100495523`): LinkedIn's location box doesn't suggest them, but its job search URLs carry their geoId. It can't be used together with location.",
+      "group": "geographic_location"
+    },
+    "radius": {
+      "type": "number",
+      "description": "Parameter defines the maximum distance of the jobs from the location, in miles. LinkedIn offers `0` (exact location), `5`, `10`, `25` and `50`, and defaults to `25` or `50` depending on the location. LinkedIn offers a distance for cities only: with radius, location finds the city named like LinkedIn's first suggestion when the suggestion is a wider area (e.g., the city of Madrid instead of the county). LinkedIn's location box doesn't suggest some cities, like London (geo\\_id: `100495523`): `London` stays the London Area, without a distance. The `filters` of the response list the distance when it applies.",
+      "group": "geographic_location"
+    },
+    "hl": {
+      "type": "select",
+      "options": [
+        "ar",
+        "bn",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "mr",
+        "ms",
+        "nl",
+        "no",
+        "pa",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "te",
+        "th",
+        "tl",
+        "tr",
+        "uk",
+        "vi",
+        "zh-cn",
+        "zh-tw"
+      ],
+      "description": "Parameter defines the language of LinkedIn's texts, like the locations and the dates of the jobs. Job titles and company names stay as they were posted. It's a language code (e.g., `en` for English (default), `es` for Spanish, or `ja` for Japanese). Head to the supported LinkedIn languages page for a full list.",
+      "group": "localization"
+    },
+    "date_posted": {
+      "type": "select",
+      "options": [
+        "past_hour",
+        "past_24_hours",
+        "past_week",
+        "past_month"
+      ],
+      "description": "Parameter defines how recently the jobs were posted. Available options: `past_hour` - Past hour `past_24_hours` - Past 24 hours `past_week` - Past week `past_month` - Past month",
+      "group": "advanced_filters"
+    },
+    "company_id": {
+      "description": "Parameter defines the companies of the jobs. It's a LinkedIn company ID (e.g., `1035` for Microsoft), or several separated by commas (e.g., `1035,1441` for Microsoft and Google). Company IDs of a search are available in `filters` of the first page of results.",
+      "group": "advanced_filters"
+    },
+    "easy_apply": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show jobs that can be applied to on LinkedIn. It can be set to `true` or `false` (default).",
+      "group": "advanced_filters"
+    },
+    "under_10_applicants": {
+      "type": "checkbox",
+      "description": "Parameter defines whether to only show jobs with fewer than 10 applicants. It can be set to `true` or `false` (default).",
+      "group": "advanced_filters"
+    },
+    "start": {
+      "type": "number",
+      "description": "Parameter defines the result offset. It skips the given number of jobs. The first page (`0`, default) has up to `60` jobs, like LinkedIn's search page. The next pages have up to `10` jobs, like LinkedIn loads when scrolling down (e.g., `60` for the 2nd page, `70` for the 3rd page). It must be lower than `1000`: LinkedIn shows up to about 1,000 jobs per search, and can repeat a few of them between pages. The next page can be found in the SerpApi JSON response: `serpapi_pagination -> next`",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `linkedin_jobs` to use the LinkedIn Jobs API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the LinkedIn Jobs results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "type": "checkbox",
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

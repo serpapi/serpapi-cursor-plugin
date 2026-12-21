@@ -25,15 +25,15 @@
         "this_year",
         "last_year"
       ],
-      "description": "Parameter defines the time period to search ads in. Options: `last_30_days` - Last 30 days `this_month` - This month `this_year` - This year `last_year` - Last year Parameter can't be used together with start\\_date and end\\_date parameters.",
+      "description": "Parameter defines the time period to search ads in. Available options: `last_30_days` - Last 30 days `this_month` - This month `this_year` - This year `last_year` - Last year Parameter can't be used together with start\\_date and end\\_date parameters.",
       "group": "date_range"
     },
     "start_date": {
-      "description": "Parameter defines the start date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-11-14`). It must be used together with end\\_date. LinkedIn Ad Library only searches ads from the last year, so the date must be within the last year and in the past. Earlier or future dates return no ads.",
+      "description": "Parameter defines the start date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-11-21`). It must be used together with end\\_date. LinkedIn Ad Library only searches ads from the last year, so the date must be within the last year and in the past. Earlier or future dates return no ads.",
       "group": "date_range"
     },
     "end_date": {
-      "description": "Parameter defines the end date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-12-13`). It must be used together with start\\_date, and be later than it. The date must be in the past: an end date of today returns no ads.",
+      "description": "Parameter defines the end date of a custom date range. The format is **YYYY-MM-DD** (e.g., `2026-12-20`). It must be used together with start\\_date, and be later than it. The date must be in the past: an end date of today returns no ads.",
       "group": "date_range"
     },
     "impressions_min": {
@@ -51,7 +51,7 @@
       "group": "advanced_filters"
     },
     "excluded_targeting": {
-      "description": "Parameter defines the targeting parameters that the ads exclude their audience by, like **Exclusions applied** in the **Targeting parameters** filter on LinkedIn Ad Library. Multiple targeting parameters can be separated by commas (e.g., `audience,job`), and ads using any of them are returned. The same options as included\\_targeting are supported. With included\\_targeting, ads must match both parameters. Set the same targeting parameter in both of them for **Both** on LinkedIn Ad Library. With `language` or `demographic`, the ads can start on the next page: the first page then has no ads, only `serpapi_pagination`. LinkedIn Ad Library only returns ads from the EU and Brazil with this filter.",
+      "description": "Parameter defines the targeting parameters that the ads exclude their audience by, like **Exclusions applied** in the **Targeting parameters** filter on LinkedIn Ad Library. Multiple targeting parameters can be separated by commas (e.g., `audience,job`), and ads using any of them are returned. The same options as included\\_targeting are supported. With included\\_targeting, ads must match both parameters. Set the same targeting parameter in both of them for \"Both\" on LinkedIn Ad Library. With `language` or `demographic`, the ads can start on the next page: the first page then has no ads, only `serpapi_pagination`. LinkedIn Ad Library only returns ads from the EU and Brazil with this filter.",
       "group": "advanced_filters"
     },
     "sort_by": {
@@ -60,7 +60,7 @@
         "newest",
         "oldest"
       ],
-      "description": "Parameter defines the order of the ads. By default, the newest ads come first. Options: `newest` - Newest to oldest `oldest` - Oldest to newest",
+      "description": "Parameter defines the order of the ads. By default, the newest ads come first. Available options: `newest` - Newest to oldest (default) `oldest` - Oldest to newest",
       "group": "advanced_filters"
     },
     "next_page_token": {
@@ -80,11 +80,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

@@ -60,7 +60,7 @@
         "medium",
         "long"
       ],
-      "description": "Parameter is used for filtering videos by length. It can be set to: `short` - Short (less than 5 minutes) `medium` - Medium (5-20 minutes) `long` - Long (more than 20 minutes)",
+      "description": "Parameter is used for filtering videos by length. Available options: `short` - Short (less than 5 minutes) `medium` - Medium (5-20 minutes) `long` - Long (more than 20 minutes)",
       "group": "advanced_yahoo_videos_parameters"
     },
     "vage": {
@@ -71,7 +71,7 @@
         "month",
         "year"
       ],
-      "description": "Parameter is used for filtering videos by date. It can be set to: `day` - Past 24 hours `week` - Past week `month` - Past month `year` - Past year",
+      "description": "Parameter is used for filtering videos by date. Available options: `day` - Past 24 hours `week` - Past week `month` - Past month `year` - Past year",
       "group": "advanced_yahoo_videos_parameters"
     },
     "vres": {
@@ -82,7 +82,7 @@
         "720p",
         "1080p"
       ],
-      "description": "Parameter is used for filtering videos by resolution. It can be set to: `360p` - 360p or higher `480p` - 480p or higher `720p` - 720p or higher `1080p` - 1080p or higher",
+      "description": "Parameter is used for filtering videos by resolution. Available options: `360p` - 360p or higher `480p` - 480p or higher `720p` - 720p or higher `1080p` - 1080p or higher",
       "group": "advanced_yahoo_videos_parameters"
     },
     "vsite": {
@@ -97,7 +97,7 @@
         "cnn",
         "msn"
       ],
-      "description": "Parameter is used for filtering videos by source. It can be set to: `youtube` - YouTube `dailymotion` - Dailymotion `vimeo` - Vimeo `mtv` - MTV `cbsnews` - CBS `foxnews` - Fox `cnn` - CNN `msn` - MSN",
+      "description": "Parameter is used for filtering videos by source. Available options: `youtube` - YouTube `dailymotion` - Dailymotion `vimeo` - Vimeo `mtv` - MTV `cbsnews` - CBS `foxnews` - Fox `cnn` - CNN `msn` - MSN",
       "group": "advanced_yahoo_videos_parameters"
     },
     "b": {
@@ -128,11 +128,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

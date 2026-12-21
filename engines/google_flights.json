@@ -994,26 +994,26 @@
       "options": [
         [
           "1",
-          "Round trip (default) - 1"
+          "Round trip"
         ],
         [
           "2",
-          "One way - 2"
+          "One way"
         ],
         [
           "3",
-          "Multi-city - 3"
+          "Multi-city"
         ]
       ],
       "description": "Parameter defines the type of the flights. Available options: `1` - Round trip (default) `2` - One way `3` - Multi-city When this parameter is set to `3`, use multi\\_city\\_json to set the flight information. To obtain the returning flight information for Round Trip `(1)`, you need to make another request using a departure\\_token.",
       "group": "advanced_google_flights_parameters"
     },
     "outbound_date": {
-      "description": "Parameter defines the outbound date. The format is YYYY-MM-DD. e.g. `2026-12-15` Parameter is required when type is `1` (Round trip) or `2` (One way), unless selected\\_flights\\_json is used. Parameter can't be used when type is `3` (Multi-city). Use `date` inside multi\\_city\\_json instead.",
+      "description": "Parameter defines the outbound date. The format is YYYY-MM-DD. e.g. `2026-12-22` Parameter is required when type is `1` (Round trip) or `2` (One way), unless selected\\_flights\\_json is used. Parameter can't be used when type is `3` (Multi-city). Use `date` inside multi\\_city\\_json instead.",
       "group": "advanced_google_flights_parameters"
     },
     "return_date": {
-      "description": "Parameter defines the return date. The format is YYYY-MM-DD. e.g. `2026-12-21` Parameter is required when type is `1` (Round trip), unless selected\\_flights\\_json is used. Parameter can't be used when type is `2` (One way) or `3` (Multi-city).",
+      "description": "Parameter defines the return date. The format is YYYY-MM-DD. e.g. `2026-12-28` Parameter is required when type is `1` (Round trip), unless selected\\_flights\\_json is used. Parameter can't be used when type is `2` (One way) or `3` (Multi-city).",
       "group": "advanced_google_flights_parameters"
     },
     "travel_class": {
@@ -1021,26 +1021,26 @@
       "options": [
         [
           1,
-          "Economy (default) - 1"
+          "Economy"
         ],
         [
           2,
-          "Premium economy - 2"
+          "Premium economy"
         ],
         [
           3,
-          "Business - 3"
+          "Business"
         ],
         [
           4,
-          "First - 4"
+          "First"
         ]
       ],
       "description": "Parameter defines the travel class. Available options: `1` - Economy (default) `2` - Premium economy `3` - Business `4` - First",
       "group": "advanced_google_flights_parameters"
     },
     "multi_city_json": {
-      "description": "Parameter defines the flight information for multi-city flights. It's a JSON string containing multiple flight information objects. Each object should contain the following fields: `departure_id` - The departure airport code or location kgmid. The format is the same as the main departure\\_id parameter. `arrival_id` - The arrival airport code or location kgmid. The format is the same as the main arrival\\_id parameter. `date` - Flight date. The format is the same as the outbound\\_date parameter. `times` - Time range for the flight. The format is the same as the outbound\\_times parameter. This parameter is optional. Example: `[{\"departure_id\":\"CDG\",\"arrival_id\":\"NRT\",\"date\":\"2026-12-21\"},{\"departure_id\":\"NRT\",\"arrival_id\":\"LAX,SEA\",\"date\":\"2026-12-28\"},{\"departure_id\":\"LAX,SEA\",\"arrival_id\":\"AUS\",\"date\":\"2027-01-04\",\"times\":\"8,18,9,23\"}]` The example is a multi-city flight from `CDG` to `NRT` on `2026-12-21`, then from `NRT` to `LAX` or `SEA` on `2026-12-28`, and finally from `LAX` or `SEA` to `AUS` on `2027-01-04`. The last flight has a departure time range from 8:00 AM to 7:00 PM and an arrival time range from 9:00 AM to 12:00 AM (Midnight).",
+      "description": "Parameter defines the flight information for multi-city flights. It's a JSON string containing multiple flight information objects. Each object should contain the following fields: `departure_id` - The departure airport code or location kgmid. The format is the same as the main departure\\_id parameter. `arrival_id` - The arrival airport code or location kgmid. The format is the same as the main arrival\\_id parameter. `date` - Flight date. The format is the same as the outbound\\_date parameter. `times` - Time range for the flight. The format is the same as the outbound\\_times parameter. This parameter is optional. Example: `[{\"departure_id\":\"CDG\",\"arrival_id\":\"NRT\",\"date\":\"2026-12-28\"},{\"departure_id\":\"NRT\",\"arrival_id\":\"LAX,SEA\",\"date\":\"2027-01-04\"},{\"departure_id\":\"LAX,SEA\",\"arrival_id\":\"AUS\",\"date\":\"2027-01-11\",\"times\":\"8,18,9,23\"}]` The example is a multi-city flight from `CDG` to `NRT` on `2026-12-28`, then from `NRT` to `LAX` or `SEA` on `2027-01-04`, and finally from `LAX` or `SEA` to `AUS` on `2027-01-11`. The last flight has a departure time range from 8:00 AM to 7:00 PM and an arrival time range from 9:00 AM to 12:00 AM (Midnight).",
       "group": "advanced_google_flights_parameters"
     },
     "show_hidden": {
@@ -1050,7 +1050,7 @@
     },
     "exclude_basic": {
       "type": "checkbox",
-      "description": "Set to `true` to exclude basic results. Resulting fares will have free seat selection and carry on bags. Default to `false`. As of now, this filter only works for domestic flights in the US. Parameter can only be used when gl is`us` and travel\\_class is`1`",
+      "description": "Set to `true` to exclude basic results. Resulting fares will have free seat selection and carry on bags. Default to `false`. As of now, this filter only works for domestic flights in the US. Parameter can only be used when gl is `us` and travel\\_class is `1`",
       "group": "advanced_google_flights_parameters"
     },
     "deep_search": {
@@ -1083,27 +1083,27 @@
       "options": [
         [
           "1",
-          "Top flights (default) - 1"
+          "Top flights"
         ],
         [
           "2",
-          "Price - 2"
+          "Price"
         ],
         [
           "3",
-          "Departure time - 3"
+          "Departure time"
         ],
         [
           "4",
-          "Arrival time - 4"
+          "Arrival time"
         ],
         [
           "5",
-          "Duration - 5"
+          "Duration"
         ],
         [
           "6",
-          "Emissions - 6"
+          "Emissions"
         ]
       ],
       "description": "Parameter defines the sorting order of the results. Available options: `1` - Top flights (default) `2` - Price `3` - Departure time `4` - Arrival time `5` - Duration `6` - Emissions",
@@ -1114,19 +1114,19 @@
       "options": [
         [
           0,
-          "Any number of stops (default) - 0"
+          "Any number of stops"
         ],
         [
           1,
-          "Nonstop only - 1"
+          "Nonstop only"
         ],
         [
           2,
-          "1 stop or fewer - 2"
+          "1 stop or fewer"
         ],
         [
           3,
-          "2 stops or fewer - 3"
+          "2 stops or fewer"
         ]
       ],
       "description": "Parameter defines the number of stops during the flight. Available options: `0` - Any number of stops (default) `1` - Nonstop only `2` - 1 stop or fewer `3` - 2 stops or fewer",
@@ -1163,7 +1163,7 @@
       "options": [
         [
           1,
-          "Less emissions only - 1"
+          "Less emissions only"
         ]
       ],
       "description": "Parameter defines the emission level of the flight. Available options: `1` - Less emissions only",
@@ -1183,7 +1183,7 @@
       "group": "advanced_filters"
     },
     "selected_flights_json": {
-      "description": "Parameter pins the itinerary to specific flights, segment by segment. It's a JSON object with an `outbound` key (required) and a `return` key (required for round-trip, forbidden for one-way). Each value is an ordered array of flight segment objects, each containing: `flight_number` - IATA flight number (2-character airline code + 1–4 digits, e.g. `BA591`). `departure_id` - 3-letter IATA airport code for that segment's departure. `arrival_id` - 3-letter IATA airport code for that segment's arrival. `date` - Departure date of that segment, `YYYY-MM-DD`. Within a leg, each segment's `departure_id` must equal the previous segment's `arrival_id`, and dates must be non-decreasing. Example (round-trip `MXP → LHR → MAD` outbound, `MAD → MXP` nonstop return): `{\"outbound\":[{\"flight_number\":\"BA591\",\"departure_id\":\"MXP\",\"arrival_id\":\"LHR\",\"date\":\"2026-12-15\"},{\"flight_number\":\"BA460\",\"departure_id\":\"LHR\",\"arrival_id\":\"MAD\",\"date\":\"2026-12-15\"}],\"return\":[{\"flight_number\":\"IB675\",\"departure_id\":\"MAD\",\"arrival_id\":\"MXP\",\"date\":\"2026-12-21\"}]}` When this parameter is provided, the top-level departure\\_id, arrival\\_id, outbound\\_date and return\\_date are optional and derived from the first/last segments of each leg. If supplied, they must match. Cannot be used together with departure\\_token, booking\\_token, or multi\\_city\\_json (`type` = 3).",
+      "description": "Parameter pins the itinerary to specific flights, segment by segment. It's a JSON object with an `outbound` key (required) and a `return` key (required for round-trip, forbidden for one-way). Each value is an ordered array of flight segment objects, each containing: `flight_number` - IATA flight number (2-character airline code + 1–4 digits, e.g. `BA591`). `departure_id` - 3-letter IATA airport code for that segment's departure. `arrival_id` - 3-letter IATA airport code for that segment's arrival. `date` - Departure date of that segment, `YYYY-MM-DD`. Within a leg, each segment's `departure_id` must equal the previous segment's `arrival_id`, and dates must be non-decreasing. Example (round-trip `MXP → LHR → MAD` outbound, `MAD → MXP` nonstop return): `{\"outbound\":[{\"flight_number\":\"BA591\",\"departure_id\":\"MXP\",\"arrival_id\":\"LHR\",\"date\":\"2026-12-22\"},{\"flight_number\":\"BA460\",\"departure_id\":\"LHR\",\"arrival_id\":\"MAD\",\"date\":\"2026-12-22\"}],\"return\":[{\"flight_number\":\"IB675\",\"departure_id\":\"MAD\",\"arrival_id\":\"MXP\",\"date\":\"2026-12-28\"}]}` When this parameter is provided, the top-level departure\\_id, arrival\\_id, outbound\\_date, and return\\_date are optional and derived from the first/last segments of each leg. If supplied, they must match. Cannot be used together with departure\\_token, booking\\_token, or multi\\_city\\_json (`type` = 3).",
       "group": "selected_flights"
     },
     "departure_token": {
@@ -1207,11 +1207,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

@@ -243,167 +243,167 @@
       "options": [
         [
           "6018",
-          "Books - 6018"
+          "Books"
         ],
         [
           "6000",
-          "Business - 6000"
+          "Business"
         ],
         [
           "6026",
-          "Developer Tools - 6026"
+          "Developer Tools"
         ],
         [
           "6017",
-          "Education - 6017"
+          "Education"
         ],
         [
           "6016",
-          "Entertainment - 6016"
+          "Entertainment"
         ],
         [
           "6015",
-          "Finance - 6015"
+          "Finance"
         ],
         [
           "6023",
-          "Food & Drink - 6023"
+          "Food & Drink"
         ],
         [
           "6014",
-          "Games - 6014"
+          "Games"
         ],
         [
           "7001",
-          "Games: Action - 7001"
+          "Games: Action"
         ],
         [
           "7002",
-          "Games: Adventure - 7002"
+          "Games: Adventure"
         ],
         [
           "7003",
-          "Games: Casual - 7003"
+          "Games: Casual"
         ],
         [
           "7004",
-          "Games: Board - 7004"
+          "Games: Board"
         ],
         [
           "7005",
-          "Games: Card - 7005"
+          "Games: Card"
         ],
         [
           "7006",
-          "Games: Casino - 7006"
+          "Games: Casino"
         ],
         [
           "7009",
-          "Games: Family - 7009"
+          "Games: Family"
         ],
         [
           "7011",
-          "Games: Music - 7011"
+          "Games: Music"
         ],
         [
           "7012",
-          "Games: Puzzle - 7012"
+          "Games: Puzzle"
         ],
         [
           "7013",
-          "Games: Racing - 7013"
+          "Games: Racing"
         ],
         [
           "7014",
-          "Games: Role Playing - 7014"
+          "Games: Role Playing"
         ],
         [
           "7015",
-          "Games: Simulation - 7015"
+          "Games: Simulation"
         ],
         [
           "7016",
-          "Games: Sports - 7016"
+          "Games: Sports"
         ],
         [
           "7017",
-          "Games: Strategy - 7017"
+          "Games: Strategy"
         ],
         [
           "7018",
-          "Games: Trivia - 7018"
+          "Games: Trivia"
         ],
         [
           "7019",
-          "Games: Word - 7019"
+          "Games: Word"
         ],
         [
           "6027",
-          "Graphics & Design - 6027"
+          "Graphics & Design"
         ],
         [
           "6013",
-          "Health & Fitness - 6013"
+          "Health & Fitness"
         ],
         [
           "6012",
-          "Lifestyle - 6012"
+          "Lifestyle"
         ],
         [
           "6021",
-          "Magazines & Newspapers - 6021"
+          "Magazines & Newspapers"
         ],
         [
           "6020",
-          "Medical - 6020"
+          "Medical"
         ],
         [
           "6011",
-          "Music - 6011"
+          "Music"
         ],
         [
           "6010",
-          "Navigation - 6010"
+          "Navigation"
         ],
         [
           "6009",
-          "News - 6009"
+          "News"
         ],
         [
           "6008",
-          "Photo & Video - 6008"
+          "Photo & Video"
         ],
         [
           "6007",
-          "Productivity - 6007"
+          "Productivity"
         ],
         [
           "6006",
-          "Reference - 6006"
+          "Reference"
         ],
         [
           "6005",
-          "Social Networking - 6005"
+          "Social Networking"
         ],
         [
           "6024",
-          "Shopping - 6024"
+          "Shopping"
         ],
         [
           "6004",
-          "Sports - 6004"
+          "Sports"
         ],
         [
           "6003",
-          "Travel - 6003"
+          "Travel"
         ],
         [
           "6002",
-          "Utilities - 6002"
+          "Utilities"
         ],
         [
           "6001",
-          "Weather - 6001"
+          "Weather"
         ]
       ],
       "description": "Parameter allows to only show app results for a specific category, or genre. E.g. category\\_id=`6014` will only return apps that have \"Games\" as at least one of their categories, or genres. Head to the Apple Categories for a full list of supported Apple Categories/Genres.",
@@ -423,7 +423,7 @@
         "tablet",
         "mobile"
       ],
-      "description": "Parameter defines the device to use to get the results. It can be set to `desktop` (default) to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` to use a mobile browser.",
+      "description": "Parameter defines the device to use to get the results. It can be set to `desktop` to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` (default) to use a mobile browser.",
       "group": "serpapi_parameters"
     },
     "no_cache": {
@@ -432,11 +432,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

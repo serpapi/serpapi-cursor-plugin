@@ -1,0 +1,110 @@
+{
+  "engine": "reclameaqui",
+  "params": {
+    "q": {
+      "required": true,
+      "description": "Parameter defines the query you want to search: the name, website, or CNPJ of a company on the `companies` tab (e.g., `assistcard`), or words of the complaints on the `complaints` tab (e.g., `reembolso`). ReclameAQUI's complaints are in Portuguese, and its complaint search doesn't accept `/`, `\\`, or `%`.",
+      "group": "search_query"
+    },
+    "tab": {
+      "type": "select",
+      "options": [
+        "companies",
+        "complaints"
+      ],
+      "description": "Parameter defines the tab of the results, like the tabs of ReclameAQUI's search page. The filters of the other tab are ignored. Available options: `companies` - Companies (default) `complaints` - Complaints",
+      "group": "advanced_filters"
+    },
+    "reputation": {
+      "description": "Parameter defines the reputations of the companies: one or more of the values below, separated by commas (e.g., `RA1000,GREAT`). Only for the `companies` tab. `RA1000` - RA1000 `GREAT` - Ótima `GOOD` - Boa `REGULAR` - Regular `BAD` - Ruim `NOT_RECOMMENDED` - Não recomendada `SUSPENDED` - Suspensa `UNDER_REVIEW` - Em análise `NO_INDEX` - Sem reputação",
+      "group": "advanced_filters"
+    },
+    "verified": {
+      "type": "checkbox",
+      "description": "Show only the companies that ReclameAQUI shows as verified (Verificada). Only for the `companies` tab.",
+      "group": "advanced_filters"
+    },
+    "state": {
+      "description": "Parameter defines the state of the companies, with its two letters (e.g., `SP`, `RJ`). `AC` - Acre `AL` - Alagoas `AP` - Amapá `AM` - Amazonas `BA` - Bahia `CE` - Ceará `DF` - Distrito Federal `ES` - Espírito Santo `GO` - Goiás `MA` - Maranhão `MT` - Mato Grosso `MS` - Mato Grosso do Sul `MG` - Minas Gerais `PA` - Pará `PB` - Paraíba `PR` - Paraná `PE` - Pernambuco `PI` - Piauí `RJ` - Rio de Janeiro `RN` - Rio Grande do Norte `RS` - Rio Grande do Sul `RO` - Rondônia `RR` - Roraima `SC` - Santa Catarina `SP` - São Paulo `SE` - Sergipe `TO` - Tocantins Only for the `companies` tab.",
+      "group": "advanced_filters"
+    },
+    "city": {
+      "description": "Parameter defines the city of the companies (e.g., `Curitiba`). ReclameAQUI ignores its capitals and accents, but doesn't match it exactly: companies of other cities can be returned, so check `location`. Only for the `companies` tab.",
+      "group": "advanced_filters"
+    },
+    "segment": {
+      "description": "Parameter defines the segment of the companies: the shortname of one of ReclameAQUI's segments or sub-segments (e.g., `bancos-e-financeiras`, `bancos-digitais`). A company has the shortname of its segment in `segment_shortname`. Head to the ReclameAQUI segments page for a full list of the segments and sub-segments. Only for the `companies` tab.",
+      "group": "advanced_filters"
+    },
+    "company": {
+      "description": "Parameter defines the ID of the company that the complaints are about, from the `company_id` of a company or of a complaint, or from the `value` of the `Companies` options of `filters` (with include\\_filters set to `true`) (e.g., `29260`). Only for the `complaints` tab.",
+      "group": "advanced_filters"
+    },
+    "category": {
+      "description": "Parameter defines the ID of the category of the complaints, from the `value` of the `Categories` options of `filters` (with include\\_filters set to `true`) (e.g., `0000000000000175`). Only for the `complaints` tab.",
+      "group": "advanced_filters"
+    },
+    "problem": {
+      "description": "Parameter defines the ID of the problem of the complaints, from the `value` of the `Problems` options of `filters` (with include\\_filters set to `true`) (e.g., `0000000000000128`). Only for the `complaints` tab.",
+      "group": "advanced_filters"
+    },
+    "product": {
+      "description": "Parameter defines the ID of the product or service of the complaints, from the `value` of the `Products` options of `filters` (with include\\_filters set to `true`) (e.g., `0000000000000919`). Only for the `complaints` tab.",
+      "group": "advanced_filters"
+    },
+    "response_status": {
+      "type": "select",
+      "options": [
+        "answered",
+        "unanswered"
+      ],
+      "description": "Parameter defines whether the company has answered the complaints, like the *Status de resposta* filter of ReclameAQUI. The `status` of a complaint is the one that ReclameAQUI's cards show, and a consumer can rate a complaint that the company hasn't answered, so some complaints returned for `unanswered` have the `status` `Solved` or `Not solved`, and some `Answered`. Only for the `complaints` tab. Available options: `answered` - Answered `unanswered` - Unanswered",
+      "group": "advanced_filters"
+    },
+    "include_filters": {
+      "type": "checkbox",
+      "description": "Parameter defines whether the `complaints` tab includes company, category, problem, and product options in `filters`. Set it to `true` to get the IDs for company, category, problem, and product. By default (`false`), searches with matches include only the `Tab` filter.",
+      "group": "advanced_filters"
+    },
+    "page": {
+      "type": "number",
+      "description": "Parameter defines the page number of the complaints (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, etc.). Each page has up to `10` complaints, and ReclameAQUI serves up to `50` pages, whatever `total_results` says. The `companies` tab has up to `50` companies and no pages.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `reclameaqui` to use the ReclameAQUI API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the ReclameAQUI results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "type": "checkbox",
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

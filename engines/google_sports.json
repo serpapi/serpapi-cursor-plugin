@@ -909,15 +909,15 @@
       "group": "localization"
     },
     "mpd": {
-      "description": "Parameter defines the middle time of the league and team games. Games before and after the specified time will be returned. Format (ISO8601 UTC): `YYYY-MM-DDTHH:mm:ssZ` Example: `2026-05-29T12:30:00Z` Parameter cannot be used with moa and mob parameters.",
+      "description": "Parameter defines the middle time of the league and team games. Games before and after the specified time will be returned. The format is `YYYY-MM-DDTHH:mm:ssZ`, an ISO 8601 time in UTC (e.g., `2026-05-29T12:30:00Z`). Parameter cannot be used with moa and mob parameters.",
       "group": "time_period"
     },
     "moa": {
-      "description": "Parameter defines the earliest time of the league and team games. Games after the specified time will be returned. Format (ISO8601 UTC): `YYYY-MM-DDTHH:mm:ssZ` Example: `2026-05-29T12:30:00Z` Parameter cannot be used with mpd parameter. Parameter can be used with mob parameter, but should not be later.",
+      "description": "Parameter defines the earliest time of the league and team games. Games after the specified time will be returned. The format is `YYYY-MM-DDTHH:mm:ssZ`, an ISO 8601 time in UTC (e.g., `2026-05-29T12:30:00Z`). Parameter cannot be used with mpd parameter. Parameter can be used with mob parameter, but should not be later.",
       "group": "time_period"
     },
     "mob": {
-      "description": "Parameter defines the latest time of the league and team games. Games before the specified time will be returned. Format (ISO8601 UTC): `YYYY-MM-DDTHH:mm:ssZ` Example: `2026-05-29T12:30:00Z` Parameter cannot be used with mpd parameter. Parameter can be used with moa parameter, but should not be earlier.",
+      "description": "Parameter defines the latest time of the league and team games. Games before the specified time will be returned. The format is `YYYY-MM-DDTHH:mm:ssZ`, an ISO 8601 time in UTC (e.g., `2026-05-29T12:30:00Z`). Parameter cannot be used with mpd parameter. Parameter can be used with moa parameter, but should not be earlier.",
       "group": "time_period"
     },
     "season_kgmid": {
@@ -936,7 +936,7 @@
         "rg"
       ],
       "required": true,
-      "description": "Parameter defines the sport of the selected entity type. Options: `ft` - Football `bs` - Basketball `bb` - Baseball `cr` - Cricket `af` - American football `ih` - Ice hockey `rg` - Rugby",
+      "description": "Parameter defines the sport of the selected entity type. Available options: `ft` - Football `bs` - Basketball `bb` - Baseball `cr` - Cricket `af` - American football `ih` - Ice hockey `rg` - Rugby",
       "group": "advanced_parameters"
     },
     "type": {
@@ -947,7 +947,7 @@
         "team"
       ],
       "required": true,
-      "description": "Parameter defines the entity type. Options: `game` - Game `league` - League `team` - Team",
+      "description": "Parameter defines the entity type. Available options: `game` - Game `league` - League `team` - Team",
       "group": "advanced_parameters"
     },
     "tab": {
@@ -961,7 +961,7 @@
         "rn",
         "ov"
       ],
-      "description": "Parameter defines the tab on the page of the selected entity type. Options: `gm` - League/Team - Games `sn` - League/Team - Standings `pl` - League/Team - Players `br` - League/Team - Brackets `st` - League - Stats `rn` - League - Rankings `ov` - Game - Overview (American football) Parameter is required for `league` and `team` entity type. Parameter is optional for `game` entity type and should be used only with American football sp value.",
+      "description": "Parameter defines the tab on the page of the selected entity type. Available options: `gm` - League/Team - Games `sn` - League/Team - Standings `pl` - League/Team - Players `br` - League/Team - Brackets `st` - League - Stats `rn` - League - Rankings `ov` - Game - Overview (American football) Parameter is required for `league` and `team` entity type. Parameter is optional for `game` entity type and should be used only with American football sp value.",
       "group": "advanced_parameters"
     }
   },
@@ -977,11 +977,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

@@ -1,0 +1,125 @@
+{
+  "engine": "costco",
+  "params": {
+    "q": {
+      "description": "Parameter defines the search query. You can use anything that you would use in a regular Costco search (e.g., `coffee`, `paper towels`, or `Kirkland Signature`). q or category is required.",
+      "group": "search_query"
+    },
+    "costco_domain": {
+      "type": "select",
+      "options": [
+        "costco.com",
+        "costco.ca",
+        "costcobusinessdelivery.com",
+        "costcobusinesscentre.ca"
+      ],
+      "description": "Parameter defines the Costco site to use. It defaults to `costco.com`. Available options: `costco.com` - United States (default) `costco.ca` - Canada `costcobusinessdelivery.com` - United States (Business) `costcobusinesscentre.ca` - Canada (Business)",
+      "group": "localization"
+    },
+    "language": {
+      "type": "select",
+      "options": [
+        "en_US",
+        "en_CA",
+        "fr_CA"
+      ],
+      "description": "Parameter defines the language of the results. It defaults to `en_US` on costco.com and costcobusinessdelivery.com, and to `en_CA` on costco.ca and costcobusinesscentre.ca, which also support `fr_CA` (French).",
+      "group": "localization"
+    },
+    "delivery_zip": {
+      "description": "Parameter defines the ZIP code to deliver to, like the Delivery Location of a Costco search: a 5-digit US ZIP code optionally followed by ZIP+4 on costco.com (e.g., `10001` or `98027-1234`), or a Canadian postal code on costco.ca (e.g., `M5V 3L9`). It changes which products can be delivered and their delivery availability. It defaults to `98027` on costco.com and `M4V 2H7` on costco.ca. The business sites don't support it.",
+      "group": "localization"
+    },
+    "store_id": {
+      "description": "Parameter defines the Costco warehouse, like My Warehouse of a Costco search. Its value is the 1 to 5 digit warehouse number, as in the warehouse page URL (e.g., `110` for https://www.costco.com/w/-/wa/issaquah/110). Head to Costco warehouse locations to find a warehouse. It changes warehouse prices and availability, and the Buy In Warehouse and Pick-Up filters. It defaults to the closest warehouse to delivery\\_zip, or to `110` (Issaquah, WA) on costco.com and `1316` (Thorncliffe Park, ON) on costco.ca. On the business sites, it's the 1 to 5 digit number of a Costco Business Center (e.g., `115` for the Lynnwood Business Center, or `595` for the Scarborough Business Centre), which adds its prices and availability. Without it, the business sites don't show prices.",
+      "group": "localization"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        "best_match",
+        "price_high_to_low",
+        "price_low_to_high",
+        "top_rated",
+        "newest",
+        "brand_a_to_z",
+        "best_sellers"
+      ],
+      "description": "Parameter defines the sorting order of the results. It defaults to `best_match`. `top_rated` and `newest` are only on costco.com and costco.ca, and `brand_a_to_z` and `best_sellers` only on the business sites. Available options: `best_match` - Best match (default) `price_high_to_low` - Price (high to low) `price_low_to_high` - Price (low to high) `top_rated` - Ratings (high to low) `newest` - Newest `brand_a_to_z` - Brand (A to Z) `best_sellers` - Best sellers",
+      "group": "advanced_costco_parameters"
+    },
+    "category": {
+      "description": "Parameter defines the Costco category to search in, as in the category page URL (e.g., `coffee-espresso-makers` for https://www.costco.com/coffee-espresso-makers.html). It can be used with or without q. The Category options in `filters` of the JSON results have a `serpapi_link` to the search in that category.",
+      "group": "advanced_filters"
+    },
+    "refinement": {
+      "description": "Parameter defines the filters to apply, like the `refinement` parameter of a Costco search URL. Its value is `key=value`, with `,` between the values of a key and `||` between keys (e.g., `brands=Kirkland Signature||rating=(4,5)||price=(25,50)`). `price` values must be integer ranges and `rating` values can have decimals (e.g., `rating=(4.5,5)`), with the upper bound greater than or equal to the lower bound; multiple `rating` ranges must overlap. `mdoPickup=true` requires a location with a distribution pickup center. The business sites only support the keys of their own filters. Each option in `filters` of the JSON results has its `value`, and a `serpapi_link` to the search with that option applied.",
+      "group": "advanced_filters"
+    },
+    "min_price": {
+      "type": "number",
+      "description": "Parameter defines the lowest price of the results as an integer between `0` and `99999999`, in the currency of the Costco site: US dollars on costco.com and costcobusinessdelivery.com, Canadian dollars on costco.ca and costcobusinesscentre.ca (e.g., `25`).",
+      "group": "advanced_filters"
+    },
+    "max_price": {
+      "type": "number",
+      "description": "Parameter defines the highest price of the results as an integer between `0` and `99999999` (must be greater than or equal to min\\_price), in the currency of the Costco site (e.g., `100`).",
+      "group": "advanced_filters"
+    },
+    "page": {
+      "type": "number",
+      "description": "Parameter defines the page number of the results, from `1` (default) to `17895697` (e.g., `1` is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.).",
+      "group": "pagination"
+    },
+    "ps": {
+      "type": "number",
+      "description": "Parameter defines the number of results per page, from `1` to `120`. It defaults to `24`, as on costco.com.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `costco` to use the Costco API engine.",
+      "group": "serpapi_parameters"
+    },
+    "device": {
+      "type": "device",
+      "options": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "description": "Parameter defines the device to use to get the results. It can be set to `desktop` (default) to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` to use a mobile browser.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Costco results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "type": "checkbox",
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

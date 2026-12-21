@@ -5237,7 +5237,7 @@
         "froogle",
         "youtube"
       ],
-      "description": "Parameter is used for sorting results by property. The default property is set to `Web Search` (activated when the value of gprop parameter is not set or empty). Other available options: `images` - Image Search `news` - News Search `froogle` - Google Shopping `youtube` - YouTube Search",
+      "description": "Parameter is used for sorting results by property. The default property is set to `Web Search` (activated when the value of gprop parameter is not set or empty). Available options: `\"\"` - Web Search (default) `images` - Image Search `news` - News Search `froogle` - Google Shopping `youtube` - YouTube Search",
       "group": "advanced_google_trends_parameters"
     },
     "date": {
@@ -5246,12 +5246,12 @@
     },
     "csv": {
       "type": "checkbox",
-      "description": "Parameter is used for retrieving the CSV results. Set the parameter to `true` to retrieve CSV results as an array.",
+      "description": "Parameter is used for retrieving the CSV results. Set the parameter to `true` to retrieve CSV results as an array, or `false` (default) to leave them out.",
       "group": "advanced_google_trends_parameters"
     },
     "include_low_search_volume": {
       "type": "checkbox",
-      "description": "Parameter is used for including low search volume regions in the results. Set the parameter to `true` to include low search volume regions in the results. This parameter is ignored if data\\_type is not set to `GEO_MAP` or `GEO_MAP_0`.",
+      "description": "Parameter is used for including low search volume regions in the results. Set the parameter to `true` to include low search volume regions in the results, or `false` (default) to leave them out. This parameter is ignored if data\\_type is not set to `GEO_MAP` or `GEO_MAP_0`.",
       "group": "advanced_google_trends_parameters"
     }
   },
@@ -5267,11 +5267,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

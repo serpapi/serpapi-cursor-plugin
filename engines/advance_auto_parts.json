@@ -21,7 +21,7 @@
         "brand_a_to_z",
         "brand_z_to_a"
       ],
-      "description": "Parameter defines the sorting of the results. It defaults to `best_match`. Available options: `best_match` - Best match `most_popular` - Most popular `top_rated` - Top rated `price_low_to_high` - Price (low to high) `price_high_to_low` - Price (high to low) `brand_a_to_z` - Brand (A-Z) `brand_z_to_a` - Brand (Z-A)",
+      "description": "Parameter defines the sorting of the results. It defaults to `best_match`. Available options: `best_match` - Best match (default) `most_popular` - Most popular `top_rated` - Top rated `price_low_to_high` - Price (low to high) `price_high_to_low` - Price (high to low) `brand_a_to_z` - Brand (A-Z) `brand_z_to_a` - Brand (Z-A)",
       "group": "advanced_parameters"
     },
     "page": {
@@ -42,11 +42,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

@@ -1,0 +1,94 @@
+{
+  "engine": "product_hunt_reviews",
+  "params": {
+    "product_id": {
+      "required": true,
+      "description": "You can find the product ID in `organic_results[].product_id` of our Product Hunt Search API. Use the slug at the end of the product's URL (e.g., `notion` for `https://www.producthunt.com/products/notion`) or the numeric ID (e.g., `106091`). The parameter accepts up to 255 characters.",
+      "group": "search_query"
+    },
+    "filter": {
+      "type": "select",
+      "options": [
+        "all",
+        "founder",
+        "personal"
+      ],
+      "description": "Parameter defines the reviews to return, like Product Hunt's reviews menu. It defaults to `all`. Available options: `all` - All Reviews (default) `founder` - Founder Reviews `personal` - Other Reviews Founder Reviews are written by the makers of other products on Product Hunt.",
+      "group": "advanced_filters"
+    },
+    "sort_by": {
+      "type": "select",
+      "options": [
+        "informative",
+        "newest",
+        "oldest",
+        "highest_rated",
+        "lowest_rated"
+      ],
+      "description": "Parameter defines the sorting of the reviews, like Product Hunt's sorting menu. It defaults to `informative`. Available options: `informative` - Most Informative (default) `newest` - Recent `oldest` - Oldest `highest_rated` - Most Positive `lowest_rated` - Most Negative",
+      "group": "advanced_filters"
+    },
+    "rating": {
+      "type": "number",
+      "description": "Parameter defines the rating of the reviews to return, from `1` to `5` (e.g., `5` for 5-star reviews). All ratings are returned by default.",
+      "group": "advanced_filters"
+    },
+    "query": {
+      "description": "Parameter defines the text to search in the reviews, like Product Hunt's Search reviews box (e.g., `offline mode`).",
+      "group": "advanced_filters"
+    },
+    "pro": {
+      "description": "Parameter defines a pro to filter the reviews by, like the pros of Product Hunt's reviews page (e.g., `all-in-one workspace`). The pros of a product are available in `pros[].name` of the results, with their SerpApi links.",
+      "group": "advanced_filters"
+    },
+    "con": {
+      "description": "Parameter defines a con to filter the reviews by, like the cons of Product Hunt's reviews page (e.g., `slow performance`). The cons of a product are available in `cons[].name` of the results, with their SerpApi links.",
+      "group": "advanced_filters"
+    },
+    "page": {
+      "type": "number",
+      "description": "Parameter defines the page of reviews to return. It defaults to `1`. Keep `num` the same when requesting the next page.",
+      "group": "pagination"
+    },
+    "num": {
+      "type": "number",
+      "description": "Parameter defines the number of reviews per page, from `1` to `100`. It defaults to `10`, like on Product Hunt.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `product_hunt_reviews` to use the Product Hunt Reviews API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "description": "Parameter will force SerpApi to fetch the Product Hunt Reviews results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "type": "checkbox",
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "description": "Parameter defines the format of the result. It can be set to `json` (default) to get a structured JSON of the results, `html` to get the raw HTML retrieved, or `md` to get a Markdown-formatted version optimized for LLMs and AI agents.",
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

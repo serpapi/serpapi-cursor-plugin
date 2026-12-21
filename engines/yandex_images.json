@@ -36,7 +36,7 @@
         "png",
         "gifan"
       ],
-      "description": "Parameter is used for filtering images by file type. It can be set to: `jpg` - JPG file extension `png` - PNG file extension `gifan` - GIF file extension",
+      "description": "Parameter is used for filtering images by file type. Available options: `jpg` - JPG `png` - PNG `gifan` - GIF",
       "group": "advanced_yandex_images_parameters"
     },
     "color": {
@@ -54,7 +54,7 @@
         "white",
         "black"
       ],
-      "description": "Parameter is used for filtering images by color. It can be set to: `color` - Color images only `gray` - Black and white `red` - Red color `orange` - Orange color `yellow` - Yellow color `cyan` - Cyan color `green` - Green color `blue` - Blue color `violet` - Violet color `white` - White color `black` - Black color",
+      "description": "Parameter is used for filtering images by color. Available options: `color` - Color images only `gray` - Black and white `red` - Red `orange` - Orange `yellow` - Yellow `cyan` - Cyan `green` - Green `blue` - Blue `violet` - Violet `white` - White `black` - Black",
       "group": "advanced_yandex_images_parameters"
     },
     "orientation": {
@@ -64,7 +64,7 @@
         "vertical",
         "square"
       ],
-      "description": "Parameter is used for filtering images by orientation. It can be set to: `horizontal` - Horizontal `vertical` - Vertical `square` - Square",
+      "description": "Parameter is used for filtering images by orientation. Available options: `horizontal` - Horizontal `vertical` - Vertical `square` - Square",
       "group": "advanced_yandex_images_parameters"
     },
     "image_type": {
@@ -76,7 +76,7 @@
         "face",
         "demotivator"
       ],
-      "description": "Parameter is used for filtering images by image type. It can be set to: `photo` - Photograph `clipart` - White background `lineart` - Drawings and sketches `demotivator` - Demotivator `face` - People",
+      "description": "Parameter is used for filtering images by image type. Available options: `photo` - Photos `clipart` - White background `lineart` - Drawings and sketches `face` - People `demotivator` - Demotivator",
       "group": "advanced_yandex_images_parameters"
     },
     "site": {
@@ -85,7 +85,7 @@
     },
     "recent": {
       "type": "checkbox",
-      "description": "Parameter is used for showing images that appeared in the last 7 days.",
+      "description": "Parameter is used for showing images that appeared in the last 7 days. Set it to `7D` to enable this filter.",
       "group": "advanced_yandex_images_parameters"
     },
     "family_mode": {
@@ -116,7 +116,6 @@
       "group": "yandex_reverse_image_parameters"
     },
     "crop_id": {
-      "type": "number",
       "description": "Parameter is used to filter results by a specific section of an image. Parameter will only work with images uploaded by Yandex (e.g. `https://avatars.mds.yandex.net/rest-of-the-image-url`). crop and crop\\_id parameters should not be used together.",
       "group": "yandex_reverse_image_parameters"
     },
@@ -147,11 +146,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

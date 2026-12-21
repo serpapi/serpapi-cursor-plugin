@@ -3,7 +3,7 @@
   "params": {
     "muid": {
       "required": true,
-      "description": "Parameter defines the MUID of the place you want to search. You can use the MUID from the Apple Maps Places API response. (e.g. `18366846785603624515` for London). You can also pass multiple MUIDs separated by commas (e.g., `18366846785603624515,11018610862491969006` to get London and Austin). Upto 50 MUIDs can be fetched in a single request.",
+      "description": "Parameter defines the MUID of the place you want to search. You can use the MUID from the Apple Maps Places API response (e.g., `18366846785603624515` for London). You can pass up to 20 MUIDs per request, separated by commas (e.g., `18366846785603624515,11018610862491969006` to get London and Austin).",
       "group": "search_query"
     },
     "locale": {
@@ -76,11 +76,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {

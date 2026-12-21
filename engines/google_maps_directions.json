@@ -916,34 +916,34 @@
       "options": [
         [
           "6",
-          "Best (Default) - 6"
+          "Best"
         ],
         [
           "0",
-          "Driving - 0"
+          "Driving"
         ],
         [
           "9",
-          "Two-wheeler - 9"
+          "Two-wheeler"
         ],
         [
           "3",
-          "Transit - 3"
+          "Transit"
         ],
         [
           "2",
-          "Walking - 2"
+          "Walking"
         ],
         [
           "1",
-          "Cycling - 1"
+          "Cycling"
         ],
         [
           "4",
-          "Flight - 4"
+          "Flight"
         ]
       ],
-      "description": "Parameter defines the travel mode. Available options: `6` - Best (Default) `0` - Driving `9` - Two-wheeler `3` - Transit `2` - Walking `1` - Cycling `4` - Flight",
+      "description": "Parameter defines the travel mode. Available options: `6` - Best (default) `0` - Driving `9` - Two-wheeler `3` - Transit `2` - Walking `1` - Cycling `4` - Flight",
       "group": "advanced_google_maps_directions_parameters"
     },
     "start_data_id": {
@@ -967,11 +967,11 @@
       "options": [
         [
           "1",
-          "miles - 1"
+          "miles"
         ],
         [
           "0",
-          "km - 0"
+          "km"
         ]
       ],
       "description": "Parameter defines the displayed distance unit. Available options: `1` - miles `0` - km",
@@ -990,15 +990,15 @@
       "options": [
         [
           "2",
-          "Fewer transfers - 2"
+          "Fewer transfers"
         ],
         [
           "3",
-          "Less walking - 3"
+          "Less walking"
         ],
         [
           "4",
-          "Wheelchair accessible - 4"
+          "Wheelchair accessible"
         ]
       ],
       "description": "Parameter defines route options. Available options: `2` - Fewer transfers `3` - Less walking `4` - Wheelchair accessible Parameter works only if travel\\_mode parameter is set to: `3` (Transit)",
@@ -1021,11 +1021,13 @@
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
